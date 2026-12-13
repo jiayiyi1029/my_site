@@ -1,118 +1,590 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>理解行为，驱动进化｜AI 研发项目展示</title>
-<meta name="description" content="从纵向博弈评估到全自动研发反馈，探索面向真实世界智能的持续学习系统。">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e9f0f4'/%3E%3Cpath d='M8 17a8 8 0 1 1 4 6M8 17v7h7' fill='none' stroke='%23326f70' stroke-width='3'/%3E%3C/svg%3E">
-<style>:root{--ink:#111c2b;--muted:#657181;--line:#dce2e7;--green:#007961;--mint:#95efcc;--dark:#0a111b;--white:#f5f8fb}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;font:16px/1.8 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:#fff}a{color:inherit;text-decoration:none}button,summary{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #29b48b;outline-offset:6px}::selection{background:#b7f1db;color:#101b2a}.wrap{width:min(1240px,calc(100% - 100px));margin:auto}.top{height:76px;background:var(--dark);color:#fff;border-bottom:1px solid #ffffff17}.top .wrap{height:100%;display:flex;justify-content:space-between;align-items:center}.mark{font-size:16px;font-weight:600;letter-spacing:.025em}.mark span{color:#8d9dad;font-weight:400;margin-left:13px;font-size:13px}.top nav{display:flex;gap:32px;font-size:14px;color:#c3cdd7}.top nav a:hover{color:var(--mint)}.hero{background:var(--dark);color:white;position:relative;overflow:hidden}.hero-inner{min-height:670px;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:20px;padding-top:70px;padding-bottom:65px}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:600;margin:0 0 22px}.hero .eyebrow{color:var(--mint)}h1{font-size:clamp(44px,5.2vw,74px);letter-spacing:-.04em;line-height:1.28;font-weight:550;margin:0 0 27px}h1 span{color:var(--mint)}.hero-copy{max-width:550px;font-size:18px;color:#b8c6d3;line-height:1.95}.hero-art{position:relative;width:100%;min-width:0}.hero-art svg{width:100%;height:auto;display:block}.block{padding:105px 0}.intro-line{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:50px}.intro-line h2{margin:0;font-size:clamp(30px,3.4vw,46px);line-height:1.45;font-weight:550;letter-spacing:-.035em}.intro-line p{max-width:390px;margin:0;color:var(--muted);font-size:16px}.detail{border-top:1px solid var(--line);margin-top:26px}summary{list-style:none;padding:14px 0;font-size:14px;cursor:pointer;color:var(--green);display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:20px;line-height:1.2}details[open]>summary:after{content:'−'}.detail-body{padding:3px 0 16px;font-size:15px;color:var(--muted)}.detail-body p{margin:8px 0}.feedback{background:#f3f6f8}.vision{background:var(--dark);color:#fff;padding:105px 0 78px}.vision .eyebrow{color:var(--mint)}.vision h2{font-size:clamp(35px,4.6vw,63px);line-height:1.45;letter-spacing:-.035em;font-weight:550;margin:0 0 26px;max-width:950px}.vision .statement{font-size:18px;color:#b6c6d2;max-width:690px}.horizons{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:56px 0}.horizons article{border-top:1px solid #3d5361;padding-top:22px}.horizons small{color:#90a5b5;font-size:12px}.horizons h3{font-size:22px;font-weight:500;margin:13px 0}.horizons p{font-size:15px;color:#afbfcc;line-height:1.9;margin:0}.horizons article:last-child{border-top-style:dashed}.future-fields{font-size:16px;color:#9de1ca;display:flex;gap:30px;flex-wrap:wrap;padding-top:25px;border-top:1px solid #273947}.end{background:var(--dark);color:#8d9eac;border-top:1px solid #233441;font-size:12px}.end .wrap{padding:24px 0;display:flex;justify-content:space-between;gap:20px}.end a:hover{color:white}[hidden]{display:none!important}@media(min-width:1700px){.hero-inner{min-height:770px}}@media(max-width:1050px){.wrap{width:calc(100% - 60px)}.hero-inner{gap:0;min-height:570px}.block{padding:78px 0}}@media(max-width:720px){.wrap{width:calc(100% - 40px)}.top{height:67px}.top nav{gap:18px;font-size:12px}.mark{font-size:14px}.mark span{display:none}.hero-inner{grid-template-columns:1fr;padding-top:50px;padding-bottom:25px}.hero-art{max-width:460px;margin:20px auto 0}.hero-copy{font-size:16px}.hero h1{font-size:45px}.block{padding:65px 0}.intro-line{display:block;margin-bottom:33px}.intro-line p{margin-top:22px}.horizons{grid-template-columns:1fr;gap:28px;margin:38px 0}.vision{padding:65px 0 45px}.vision h2{font-size:35px}.vision .statement{font-size:16px}.future-fields{gap:12px 25px;font-size:14px}.end .wrap{font-size:12px}.hero-art svg{max-height:390px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.top nav{display:none}.wrap{width:100%}.hero,.vision,.end{print-color-adjust:exact}.hero-inner{min-height:0;padding:30px}.block{padding:35px 0}.horizons article{break-inside:avoid}h2,h3{break-after:avoid}.vision{padding:35px 20px}}.dependency{margin:0;background:#fff;border:1px solid #d4e0e5;padding:28px}.dependency figcaption{font-size:14px;color:var(--muted);margin-bottom:24px}.input-branches{display:grid;grid-template-columns:1fr 1fr;gap:44px}.input-branch{text-align:center;min-width:0}.branch-source{color:#536b7b;font-size:15px}.branch-process{background:#eef4f6;border:1px solid #cbdde2;padding:12px;font-size:16px}.branch-result{border:1px solid #98bfb4;background:#eff8f3;padding:15px;font-size:17px;color:#235a47}.branch-result small{display:block;font-size:13px;margin-top:6px;color:#587c6f}.down{text-align:center;line-height:1.4;padding:5px;color:var(--green);font-size:23px}.merge-bracket{height:23px;border:1px solid #82ab9e;border-top:0;margin:0 25%}.merge-arrow{padding-top:0}.merged-evaluation{text-align:center;max-width:490px;margin:auto;padding:14px;background:#164439;color:#fff}.merged-evaluation strong{font-size:17px;font-weight:500;display:block}.merged-evaluation span{font-size:13px;color:#bfe3d6}.downstream{display:grid;grid-template-columns:1fr 25px 1.3fr 25px 1fr;gap:10px;text-align:center;align-items:center;font-size:15px}.downstream>div{border:1px solid #cfdae0;padding:13px 8px}.downstream>span{color:var(--green)}.intro-line h2{flex:1.2}.intro-line p{flex:1}
-@media(max-width:720px){.dependency{padding:20px 15px}.input-branches{gap:16px}.branch-source{font-size:13px;min-height:47px}.branch-process{font-size:14px;padding:10px 5px}.branch-result{font-size:14px;padding:12px 7px;min-height:117px}.branch-result small{font-size:12px}.downstream{grid-template-columns:1fr;gap:7px}.downstream>span{transform:rotate(90deg)}.downstream>div{padding:10px}}
-@media print{.dependency{break-inside:avoid}.branch-result,.merged-evaluation{print-color-adjust:exact}}/* 历史测试与规则覆盖率分别展示 */.project-intro{max-width:930px;color:var(--muted);margin:0 0 38px;font-size:17px}.accuracy-chart{background:#edf5f2;border:1px solid #cee1d8;margin:0;padding:34px}.accuracy-chart h3{font-size:29px;line-height:1.5;font-weight:500;margin:0 0 10px}.accuracy-chart figcaption>p{color:var(--muted);margin:0;font-size:15px}.accuracy-chart .eyebrow{display:block;margin-bottom:14px}.accuracy-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:42px;align-items:center;margin:38px 0 28px}.bar-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(100px,1.25fr) 61px;align-items:center;gap:14px;margin:23px 0}.bar-label{font-size:15px}.bar-label small{display:block;color:var(--muted);font-size:12px}.bar-row strong{font-size:18px;font-weight:600;text-align:right;color:#145b45}.bar-track{height:16px;background:#d6e5df;position:relative;background-image:linear-gradient(to right,transparent calc(100% - 1px),#bacfc6 1px);background-size:25% 100%}.bar-fill{height:100%;background:#258465;border-radius:0 3px 3px 0}.bar-axis{display:flex;justify-content:space-between;margin-left:calc((100% - 89px) / 2.25 + 14px);margin-right:75px;font-size:11px;color:#65796f}.overall{border-left:1px solid #c5dbd0;padding:12px 0 12px 36px}.overall>strong{font-size:75px;font-weight:500;letter-spacing:-.06em;line-height:1.15;color:#087450}.overall>strong span{font-size:36px;margin-left:5px}.overall h4{font-size:18px;font-weight:500;margin:14px 0 9px}.overall p{font-size:14px;color:#557568;margin:0}.chart-takeaway{font-size:16px;border-top:1px solid #cbded4;padding-top:23px;margin:0 0 12px}.chart-note{font-size:12px!important;line-height:1.9;color:var(--muted);margin:12px 0 0}.table-scroll{overflow-x:auto}.test-table{width:100%;border-collapse:collapse;font-size:14px;min-width:510px}.test-table th,.test-table td{padding:13px 15px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}.test-table th{background:#f2f5f7;font-weight:500;color:var(--ink)}.test-table th:first-child,.test-table td:first-child{text-align:left}.method-section>h3{font-size:25px;font-weight:500}.flow-mainline{font-size:19px;color:#244f42;margin:27px 0}.accuracy-chart{break-inside:avoid}
-@media(max-width:1050px){.accuracy-grid{grid-template-columns:1fr;gap:25px}.overall{border-left:0;border-top:1px solid #c5dbd0;padding:25px 0 0}.overall>strong{font-size:66px}.bar-axis{margin-left:calc((100% - 89px)/2.25 + 14px)}}
-@media(max-width:720px){.accuracy-chart{padding:25px 18px}.accuracy-chart h3{font-size:24px}.accuracy-grid{margin-top:23px}.bar-row{grid-template-columns:1fr 64px;gap:9px;margin:25px 0}.bar-label{grid-column:1/-1;display:flex;justify-content:space-between;font-size:14px}.bar-track{grid-column:1}.bar-row strong{grid-column:2}.bar-axis{margin-left:0;margin-right:73px;font-size:11px}.overall>strong{font-size:70px}.flow-mainline{font-size:17px}.accuracy-chart .chart-takeaway{font-size:15px}.test-table td,.test-table th{padding:12px 10px}}/* 连续浅色主题：雾蓝灰底色、深蓝正文、青绿成果强调 */:root{--ink:#293d4c;--muted:#5d6f7c;--line:#d5dfe5;--green:#256c67;--mint:#256c67;--dark:#e9f0f4;--white:#f8fafb}body{background:#f8fafb}::selection{background:#c7e1df;color:#263f4c}.top{background:#e9f0f4;color:#293d4c;border-bottom-color:#d3dfe6}.mark span{color:#607583}.top nav{color:#4d6575}.top nav a:hover{color:#256c67}.hero{background:linear-gradient(150deg,#e9f0f4 0%,#edf3f5 66%,#f3f7f8 100%);color:#293d4c}.hero .eyebrow{color:#3a7377}.hero h1{color:#293d4c}.hero h1 span{color:#256c67}.hero-copy{color:#536b7a}.hero-art svg g[stroke="#416b70"]{stroke:#8eaeb6}.hero-art svg g[fill="#112832"]{fill:#f4f8fa;stroke:#9db7c1}.hero-art svg g[fill="#d6ede6"]{fill:#345c6b}.hero-art svg text[fill="#90cbb8"]{fill:#526e7d}.hero-art svg text[fill="#9fbdb4"]{fill:#416b70}.hero-art svg text[fill="#849b9b"]{fill:#617986}.hero-art svg [stroke="#83c4aa"]{stroke:#7eaaa6}.block{background:#f8fafb}.feedback{background:#edf2f5}.accuracy-chart{background:#edf4f2;border-color:#d0e0dc}.bar-track{background-color:#d6e5df}.bar-fill{background:#3b8173}.overall>strong,.bar-row strong{color:#256c60}.overall{border-color:#c8dbd4}.overall p{color:#546e65}.chart-takeaway{border-color:#d1dfd9}.test-table th{background:#eaf0f3}.dependency{background:#f8fafb;border-color:#d1dde4}.branch-process{background:#e9f0f4;border-color:#cbdce3;color:#3c596a}.branch-result{background:#e8f2ef;border-color:#accac1;color:#325f53}.branch-result small{color:#567769}.merged-evaluation{background:#dcebe7;color:#2c5e51;border:1px solid #aac8bd}.merged-evaluation span{color:#4c7466}.downstream>div{background:#f2f6f8;border-color:#cfdee5;color:#3f5b6b}.flow-mainline{color:#365f5b}.vision{background:linear-gradient(150deg,#e5edf2,#eaf2f3);color:#293d4c}.vision .eyebrow{color:#3a7377}.vision h2{color:#293d4c}.vision .statement{color:#536c7c}.horizons article{border-top-color:#acbfcc}.horizons small{color:#5e7686}.horizons h3{color:#344f60}.horizons p{color:#546d7c}.future-fields{color:#28695f;border-top-color:#c5d5dd}.end{background:#e5edf1;color:#5a7382;border-top-color:#c8d8df}.end a:hover{color:#256c67}/* 浅背景保持柔和，所有阅读文字使用深色 */:root{--ink:#172936;--muted:#344854;--green:#17574f}body{color:#172936}h1,h2,h3,h4,.mark{color:#172936}.top,.top nav,.mark span{color:#293e4b}.hero h1,.vision h2{color:#172936}.hero h1 span{color:#17574f}.hero-copy,.vision .statement,.horizons p,.horizons small,.horizons h3,.end{color:#304653}.hero .eyebrow,.vision .eyebrow,.eyebrow{color:#2c555b}.overall>strong,.bar-row strong,.future-fields{color:#17574f}.project-intro,.intro-line p,.detail-body{color:#344854}.chart-note,.chart-note p,.accuracy-chart figcaption>p,.bar-label small,.bar-axis,.overall p{color:#344854}.bar-label,.chart-takeaway,.test-table,.test-table th{color:#263d4a}.dependency figcaption,.branch-source,.branch-process,.branch-result,.branch-result small,.merged-evaluation,.merged-evaluation span,.downstream>div,.flow-mainline{color:#2c4652}summary{color:#17574f}.hero-art svg g[fill="#d6ede6"]{fill:#243f4d}.hero-art svg text[fill="#90cbb8"],.hero-art svg text[fill="#9fbdb4"],.hero-art svg text[fill="#849b9b"]{fill:#344e5a}/* 紧凑展示版：让数据与流程成为主要视觉内容 */.top{height:64px}.hero-inner{min-height:340px;padding-top:26px;padding-bottom:22px;grid-template-columns:1.15fr .85fr;gap:44px}h1{font-size:clamp(42px,4.3vw,58px);line-height:1.22;margin-bottom:18px}.eyebrow{margin-bottom:14px}.hero-copy{font-size:16px;line-height:1.8;max-width:590px;margin:0}.hero-art{margin:0;max-width:470px;justify-self:center}.hero-art svg{width:100%;height:auto;max-height:300px}.block{padding:32px 0}.intro-line{gap:38px;align-items:start;margin-bottom:12px}.intro-line h2{font-size:clamp(29px,2.65vw,35px);line-height:1.35}.intro-line p{font-size:16px;line-height:1.75;max-width:490px}.project-intro{font-size:16px;line-height:1.75;max-width:1050px;margin-bottom:14px}.accuracy-chart{padding:20px 24px}.accuracy-chart h3{font-size:24px;line-height:1.4;margin-bottom:7px}.accuracy-chart .eyebrow{margin-bottom:9px}.accuracy-grid{grid-template-columns:1.9fr 1fr;gap:32px;margin:14px 0 12px}.bar-row{grid-template-columns:174px minmax(0,1fr) 66px;gap:14px;margin:18px 0}.bar-track{height:24px}.bar-fill{background:#2d8270;border-radius:0 4px 4px 0}.bar-row strong{font-size:20px;font-variant-numeric:tabular-nums}.bar-label{font-size:15px;line-height:1.55}.bar-label small{margin-top:2px}.bar-axis{margin-left:188px;margin-right:80px;font-size:12px}.overall{padding-left:28px}.overall>strong{font-size:76px}.overall h4{margin:8px 0 6px;font-size:17px}.overall p{line-height:1.7}.chart-takeaway{padding-top:16px;font-size:15px;margin-bottom:8px}.chart-note{line-height:1.65;margin-top:8px}.detail{margin-top:16px}summary{padding:12px 0}.method-section>h3{font-size:22px;margin:0}.dependency{padding:21px 25px}.dependency figcaption{margin-bottom:16px}.input-branches{gap:36px}.branch-source{font-size:14px}.branch-process{padding:8px 12px}.branch-result{padding:10px 12px;border-left:4px solid #5b9a8a;background:#e3efea}.branch-result small{margin-top:3px}.down{font-size:21px;padding:1px;line-height:1.2}.merge-bracket{height:16px;border-color:#4c8a7a;border-width:2px}.merged-evaluation{padding:10px 18px;background:#397568;color:#fff;border-color:#397568}.merged-evaluation strong{color:#fff}.merged-evaluation span{color:#f0f7f4}.downstream{gap:8px}.downstream>div{padding:9px 8px}.downstream>div:last-child{background:#e0ece7;border-color:#a3c0b4;color:#214d41}.flow-mainline{font-size:16px;margin:12px 0;line-height:1.7}.vision{padding:32px 0 24px}.vision h2{font-size:clamp(29px,2.65vw,35px);line-height:1.35;margin-bottom:18px}.vision .statement{font-size:16px;line-height:1.8;max-width:950px}.horizons{gap:30px;margin:16px 0}.horizons article{padding-top:16px}.horizons h3{font-size:20px;margin:8px 0 10px}.horizons p{line-height:1.75}.future-fields{padding-top:12px}.end .wrap{padding:19px 0}
-@media(min-width:1700px){.hero-inner{min-height:350px}}
-@media(max-width:1050px){.hero-inner{min-height:330px;gap:28px}.hero-art{max-width:350px}.accuracy-grid{grid-template-columns:1fr;gap:20px}.overall{display:grid;grid-template-columns:auto 1fr;column-gap:25px;align-items:center;border-left:0;border-top:1px solid #c5dbd0;padding:18px 0 0}.overall>strong{grid-row:1/3;font-size:65px}.overall h4{margin:0}.overall p{margin-top:5px}.block{padding:48px 0}.intro-line h2{font-size:30px}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贾楠｜自动驾驶 AI 评测与数据基础设施</title>
+<meta name="description" content="贾楠的纵向交互与选道评测实践，以及对评测从验证算法、指导算法迭代到驱动模型持续学习的思考。">
+<meta name="theme-color" content="#e9f0f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e9f0f4'/%3E%3Cpath d='M8 26Q10 12 25 6M8 26Q12 17 26 19' fill='none' stroke='%2317574f' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#172936;--slate:#344854;--muted:#526875;--teal:#17574f;--accent:#256c67;--blue:#285f9f;--line:#d2dfe5;--surface:#edf2f5;--paper:#f8fafb;--mist:#e9f0f4;--mast:64px;--pad:clamp(44px,5.2vw,95px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--mast);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 "Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;line-break:strict}
+body,h1,h2,h3,h4,p,figure,ol,dl,dd{margin:0}ol{padding:0;list-style:none}
+h1,h2,h3,h4,b,strong,dt{font-weight:600}h1,h2,h3,h4{line-height:1.4;letter-spacing:-.012em}
+a{color:inherit;text-decoration:none}button,summary{font:inherit;cursor:pointer}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #24786c;outline-offset:4px}::selection{background:#c8e6df;color:var(--ink)}
+[hidden]{display:none!important}.skip{position:fixed;top:-90px;left:14px;z-index:50;background:white;color:var(--ink);padding:7px 14px}.skip:focus{top:10px}
+.wrap{width:min(1240px,calc(100% - 2 * var(--pad)));margin-inline:auto}
+.mast{position:sticky;top:0;z-index:10;background:var(--mist);color:var(--ink);box-shadow:0 1px #d3dfe6}
+.bar,.identity,nav,nav a,.panel-top,footer .wrap,.heading,.era-title{display:flex;align-items:center}
+.bar{height:var(--mast);justify-content:space-between}.identity{gap:18px;white-space:nowrap}.identity strong{font-size:20px;letter-spacing:.07em}.identity span{font-size:14px;color:#384f60;line-height:1.1;padding-left:18px;border-left:1px solid #b3c6ce}
+nav{gap:clamp(20px,2.55vw,42px);color:#293e4b;font-size:14px;height:100%}nav a{gap:6px;position:relative;height:100%;white-space:nowrap}nav a small{font-size:12px;color:#506879;font-weight:500;letter-spacing:.015em}nav a:hover,nav a:hover small,nav a[aria-current],nav a[aria-current] small{color:var(--teal)}nav a[aria-current]:after{content:"";height:2px;position:absolute;bottom:0;left:0;right:0;background:var(--accent)}
+.hero{background:linear-gradient(150deg,#e9f0f4 0%,#edf3f5 66%,#f3f7f8 100%);color:var(--ink)}
+.hero-main,.eras,.statement{min-width:0}
+.overline{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.55;font-weight:600;letter-spacing:.115em;color:#325e62;margin-bottom:16px}
+.overline span{width:26px;height:1px;background:#719a99}
+.statement h1{font-size:clamp(40px,4.06vw,56px);font-weight:600;line-height:1.24;letter-spacing:-.035em}
+.statement h1 span{color:var(--teal)}
+.lede{color:#304653;line-height:1.9;font-size:16px;text-wrap:pretty;margin-top:19px}
+.eras{--dot:#829ba8;--stroke:#bacecf;--step-gap:22px;list-style:none;position:relative}
+.eras li{min-width:0;position:relative}
+.eras li:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--dot);z-index:1;box-shadow:0 0 0 4px #edf3f5}
+.eras .present:before{background:#207668;box-shadow:0 0 0 5px #d2e7e3}
+.era-title{gap:11px;line-height:1.4}
+.era-title span{font-weight:600;font-size:19px;line-height:1.2;color:#436372;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.era-title h2{font-size:18px;font-weight:600;letter-spacing:.01em}
+.eras b{color:#3d5663;font-weight:500;font-size:15px}
+.eras p{color:var(--slate);font-size:15px;line-height:1.74;text-wrap:pretty}
+.present .era-title span,.present .era-title h2,.present b{color:var(--teal)}
+
+.hero>.wrap{display:grid;grid-template-columns:1fr 1fr;gap:4.8%;align-items:center;padding-block:clamp(36px,3.1vw,47px)}
+
+.eras{display:grid}
+.eras li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 16px;padding-left:28px}
+.eras li:not(:last-child){padding-bottom:var(--step-gap)}
+.eras li:after{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--stroke)}
+.eras li:first-child:after{top:13px}
+.eras li:last-child:after{height:13px}
+.eras li:before{left:2px;top:9px}
+.eras p{display:contents}
+.eras b{justify-self:start;border-left:1px solid #b5c9cb;padding-left:16px;line-height:1.25}
+.eras p>span{grid-column:1/-1}
+@media screen and (min-width:941px){
+ .lede{max-width:35em;text-wrap:balance}
+ .eras .role{display:block}
+ .eras p>span{max-width:34em}
 }
-@media(max-width:720px){.top{height:60px}.hero-inner{min-height:0;grid-template-columns:1fr;padding-top:31px;padding-bottom:17px;gap:22px}.hero h1{font-size:40px;margin-bottom:16px}.hero-copy{font-size:16px}.hero-art{max-width:320px;margin:0 auto}.hero-art svg{max-height:245px}.block{padding:36px 0}.intro-line{margin-bottom:16px}.intro-line h2{font-size:28px}.intro-line p{margin-top:16px}.project-intro{margin-bottom:20px}.accuracy-chart{padding:20px 16px}.accuracy-chart h3{font-size:22px}.accuracy-grid{margin:20px 0 16px}.bar-row{grid-template-columns:minmax(0,1fr) 65px;gap:7px;margin:19px 0}.bar-label{grid-column:1/-1;font-size:14px}.bar-track{grid-column:1;height:23px}.bar-row strong{grid-column:2;font-size:18px}.bar-axis{margin-left:0;margin-right:72px;font-size:11px}.overall{column-gap:18px}.overall>strong{font-size:60px}.overall>strong span{font-size:29px}.overall h4{font-size:15px}.overall p{font-size:12px}.dependency{padding:17px 13px}.input-branches{gap:13px}.branch-source{font-size:13px}.branch-process{font-size:14px;padding:7px}.branch-result{font-size:14px;min-height:0;padding:10px 7px;border-left-width:3px}.branch-result small{font-size:12px}.downstream{grid-template-columns:1fr;gap:5px}.downstream>div{padding:8px}.merged-evaluation{padding:9px}.vision{padding:39px 0 30px}.vision h2{font-size:28px}.horizons{grid-template-columns:1fr;gap:22px;margin:23px 0}
+.lede .term{white-space:nowrap}
+@media screen and (min-width:1300px){
+ .hero>.wrap{grid-template-columns:55fr 45fr}
+ .lede{max-width:none;font-size:clamp(15px,1.15vw,16px);text-wrap:pretty}
+ .lede>span:last-child{display:block}
 }
-@media print{.hero-inner{min-height:0}.block{padding:25px 0}.vision{padding:25px}.accuracy-grid{grid-template-columns:1.9fr 1fr}.overall{display:block;border-left:1px solid #c5dbd0;border-top:0;padding-left:24px}}/* 图形语义配色：一致率蓝、规则覆盖琥珀；正文保持深色 */.accuracy-chart{background:#f0f5fc;border-color:#cbdcf0}.accuracy-chart .bar-track{background-color:#dae6f5;background-image:linear-gradient(to right,transparent calc(100% - 1px),#b9cde8 1px)}.accuracy-chart .bar-fill{background:#4382d1}.accuracy-chart .bar-row strong{color:#244f88}.accuracy-chart .overall>strong{color:#2c64a8}.accuracy-chart .overall,.accuracy-chart .chart-takeaway{border-color:#c7d9ee}.accuracy-chart .eyebrow{color:#315d93}.hero-art svg g[fill="#112832"] rect:nth-child(1){fill:#e4edfc;stroke:#7b9ed4}.hero-art svg g[fill="#112832"] rect:nth-child(2){fill:#dfefeb;stroke:#64a38d}.hero-art svg g[fill="#112832"] rect:nth-child(3){fill:#eee6fa;stroke:#a38bc5}.hero-art svg g[fill="#112832"] rect:nth-child(4){fill:#f9ecd8;stroke:#c5a066}.hero-art svg g[stroke="#416b70"]{stroke:#7f97ad;stroke-width:2.5}.hero-art svg g[fill="#d6ede6"]{fill:#243c50}.input-branch:nth-child(1) .branch-process{background:#e8effb;border-color:#afc8ec;color:#253f5d}.input-branch:nth-child(1) .branch-result{background:#dfebfb;border-color:#8eafe0;border-left-color:#4881ce;color:#233e5e}.input-branch:nth-child(1) .branch-result small{color:#3c5673}.input-branch:nth-child(1) .down{color:#487fc3}.input-branch:nth-child(2) .branch-process{background:#f0eafa;border-color:#c7b6e3;color:#453855}.input-branch:nth-child(2) .branch-result{background:#ece2f8;border-color:#b69cd7;border-left-color:#9a78c6;color:#443352}.input-branch:nth-child(2) .branch-result small{color:#5d4974}.input-branch:nth-child(2) .down{color:#9873c3}.merge-bracket{border-color:#6a9c91}.merged-evaluation{background:#3c8979;border-color:#3c8979}.merged-evaluation strong{color:#fff}.merged-evaluation span{color:#fff}.downstream>div:nth-child(1){background:#e4f1ee;border-color:#a0c8ba;color:#274c42}.downstream>div:nth-child(3){background:#f0e8f9;border-color:#c2abdd;color:#4b365f}.downstream>div:nth-child(5){background:#faecd6;border-color:#d8b67d;color:#614720}/* 飞行器项目：实际媒体与简短项目介绍 */.insta-project{background:#f3f6fa;border-top:1px solid #d6e0e7}.insta-flight{display:grid;grid-template-columns:1.55fr 1fr;gap:30px;align-items:center}.insta-media{margin:0;background:#fff;border:1px solid #d1dde5;border-radius:5px;overflow:hidden;min-width:0}.insta-media video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111820}.insta-media img{display:block;width:100%;height:auto}.insta-media figcaption,.insta-caption{font-size:12px;color:#374f60;line-height:1.6;padding:10px 13px;margin:0}.insta-media a{display:block}.insta-media a:focus-visible,.insta-pairs a:focus-visible{outline-offset:-4px}.insta-copy h3,.insta-data-head h3{font-size:24px;font-weight:500;line-height:1.45;margin:12px 0}.insta-copy p,.insta-data-head p{font-size:16px;line-height:1.75;color:#344854;margin:12px 0}.insta-tag{font-size:12px;letter-spacing:.04em;padding:5px 10px;display:inline-block;background:#e2ecfa;color:#294f80;border-radius:3px}.insta-tag.amber{background:#f8ecd8;color:#75531f}.insta-mini-flow{margin-top:20px;border-top:1px solid #c9d9e4;padding-top:15px;font-size:14px;color:#345e7b;line-height:1.9}.insta-evidence{display:grid;grid-template-columns:2.1fr 1fr 1fr;gap:16px;margin-top:20px;align-items:start}.insta-wide img{aspect-ratio:1900/726;object-fit:contain}.insta-evidence figure:not(.insta-wide) img{aspect-ratio:1;object-fit:contain}.insta-data{margin-top:35px;padding-top:27px;border-top:1px solid #cad9e3}.insta-data-head{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;margin-bottom:20px}.insta-data-head p{max-width:850px}.insta-scale{padding-left:30px;border-left:1px solid #c9d9e4}.insta-scale strong{display:block;font-size:37px;font-weight:500;color:#326e98;white-space:nowrap}.insta-scale span{font-size:13px;color:#344854}.insta-data-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}.insta-pair-heading{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;font-size:14px;color:#344854;margin-bottom:9px}.insta-pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.insta-pairs a{display:block;overflow:hidden;border-radius:4px;border:1px solid #cbd8e0;background:#111}.insta-pairs img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;display:block}.insta-depth-video{margin-top:32px}.insta-depth-video video{aspect-ratio:4/3}
+
+@media screen and (max-width:1120px){
+ .hero>.wrap{grid-template-columns:1.025fr 1fr;gap:4.2%}
+ .lede{font-size:15px}.eras p{font-size:14px}.eras{--step-gap:18px}.eras .role{display:inline}.eras p>span{text-wrap:balance}
+ .era-title h2,.era-title span{font-size:17px}
+}
+@media screen and (max-width:940px){
+ .hero>.wrap{display:block;padding-block:33px}
+ .eras{margin-top:26px;--step-gap:17px}
+ .statement h1 br{display:none}
+ .statement h1{font-size:clamp(30px,4.71vw,43px)}
+ .overline{margin-bottom:12px}.lede{margin-top:14px;max-width:46em}
+}
+
+@media screen and (max-width:660px){
+ .hero>.wrap{padding-block:29px 30px}
+ .overline{font-size:12px;margin-bottom:11px}
+ .statement h1{font-size:clamp(28px,8.6vw,42px);line-height:1.28;letter-spacing:-.03em}
+ .statement h1 br{display:block}
+ .lede{font-size:15px;line-height:1.8;margin-top:13px;text-wrap:balance}
+ .eras{--step-gap:18px;margin-top:24px}
+ .eras li{padding-left:23px;gap:4px 11px}
+ .era-title{gap:9px}
+ .era-title h2,.era-title span{font-size:17px}
+ .eras b{font-size:14px;padding-left:11px}
+ .eras p{line-height:1.7;font-size:14px}.eras p>span{text-wrap:balance}
+}
+@media screen and (min-width:344px) and (max-width:420px){
+ .lede .intro-part,.lede>span:last-child,.eras li:first-child .role{display:block}
+}
+@media screen and (max-width:380px){
+ .lede{font-size:14px}
+ .era-title h2,.era-title span{font-size:16px}
+ .eras b{font-size:13px}
+ .eras li{gap:4px 8px;padding-left:21px}
+ .eras b{padding-left:8px}
+}
+
+.block{padding:clamp(36px,3.15vw,48px) 0}.heading{gap:12px;margin-bottom:23px}.heading .index{color:var(--accent);font-size:19px;line-height:1.3;font-weight:600;letter-spacing:.01em;display:inline-flex;align-items:center;gap:19px}.index:after{content:"";width:1px;height:23px;background:#94b6b7;transform:translateX(-4px) skewX(-16deg)}.heading h2,.intro-line h2{font-size:clamp(27px,2.5vw,34px);line-height:1.35;letter-spacing:-.025em}
+.split,.perspective,.evidence-grid,.hypothesis{display:grid;grid-template-columns:1fr 1.04fr;gap:clamp(30px,5vw,82px);align-items:start}.split>*,.perspective>*{min-width:0}
+.summary{font-size:clamp(17px,1.28vw,18px);line-height:1.8;font-weight:500;color:#243b49;margin-bottom:21px;text-wrap:pretty}
+.method{font-size:16px;line-height:1.8;color:var(--slate)}.method div{display:grid;grid-template-columns:max-content 1fr;gap:18px;align-items:baseline}.method div+div{margin-top:14px}.method dt{color:var(--teal);letter-spacing:.018em}.method b{font-weight:600;color:var(--ink);white-space:nowrap}
+@media screen and (min-width:941px){
+ #projects .work .clause{display:inline-block}
+ .perspective p:first-of-type,.triad p{text-wrap:balance}
+}dd,.reading,.triad p,.detail-copy p{text-wrap:pretty}
+.panel{padding:24px 28px 23px;background:#f0f5fc;border-radius:5px;align-self:stretch;display:flex;flex-direction:column;border:1px solid #cbdcf0}.panel-top{justify-content:space-between;gap:10px;min-height:32px;margin-bottom:14px}.panel h3,.unit{font-size:14px;font-weight:600;color:#325e8b}.unit{font-size:13px;font-weight:400;color:var(--muted)}.panel h4{font-size:clamp(18px,1.42vw,21px);margin:0 0 14px;font-weight:600;letter-spacing:-.012em;line-height:1.55;text-wrap:pretty}.case{flex:1;display:flex;flex-direction:column}.case:not([hidden])+.case:not([hidden]){margin-top:20px}.switch{display:flex;gap:2px;padding:2px;border-radius:5px;background:#dfeaf7;font-size:13px;line-height:1.35}.switch button{color:#405b78;background:none;border:none;padding:6px 13px;white-space:nowrap;border-radius:4px}.switch button[aria-pressed=true]{background:white;color:var(--blue);font-weight:600;box-shadow:0 1px 3px #1f4b7b20}.switch button:hover{color:#124d89}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:15px;line-height:1.45;color:#263d4e}th,td{text-align:right;font-weight:400;padding:9px 4px;border-bottom:1px solid #d1dfeb;white-space:nowrap}thead th{font-size:13px;color:#465f76;padding-top:2px;padding-bottom:8px}th:first-child{text-align:left;padding-left:0}tr>:last-child{padding-right:1px}tbody th{text-align:left;color:#384e63}.compare tbody td:last-child,.metrics td:last-child{font-weight:600;color:var(--blue)}.compare th:first-child{width:35%}.compare td{width:32.5%}.compare tr:first-child td:first-of-type{font-size:14px}.focus>*{font-weight:600!important;color:var(--blue)!important}.metrics span{margin-left:4px}.reading{font-size:14px;line-height:1.8;margin-top:auto;padding-top:15px;color:var(--slate)}.reading b{color:var(--blue);margin-right:12px}
+.lane{background:var(--surface);border-block:1px solid var(--line)}.lane .panel{background:#fff;border-color:var(--line)}.evidence{border-block:1px solid var(--line);margin-top:28px}.evidence+.evidence{margin:0;border-top:none}summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:59px;list-style:none;padding:14px 0;color:var(--slate);font-size:15px;line-height:1.7}summary::-webkit-details-marker{display:none}summary b{color:var(--blue);font-weight:600;margin-inline:3px;white-space:nowrap}summary i{display:inline-block;vertical-align:middle;border-left:1px solid #b7cbd0;height:14px;margin-inline:19px}.disclosure{display:flex;align-items:center;gap:14px;flex-shrink:0;color:var(--accent);font-size:14px}.disclosure:after{display:block;content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translate(-3px,-2px) rotate(45deg)}details[open] .disclosure:after{transform:translate(-3px,2px) rotate(225deg)}summary:hover{color:var(--accent)}.inside{padding:13px 0 27px}.inside p,.triad p{font-size:15px;line-height:1.75;color:var(--slate);margin-top:6px}.inside h4,.trials h4{font-size:17px}.small{font-size:14px}.small tfoot>*:last-child>*{font-weight:600;border-bottom:0}.small tr>:first-child{white-space:normal}.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4.5%;row-gap:16px}.inside .extra{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;margin-top:0}.extra b{color:var(--accent);margin-right:12px}.heading h2 span{display:inline-block;white-space:nowrap}
+.perspective{grid-template-columns:.84fr 1.16fr;gap:7%}.perspective h3,.hypothesis h3{font-size:clamp(21px,1.82vw,27px);line-height:1.55;letter-spacing:-.02em}.perspective p,.hypothesis p{color:var(--slate);line-height:1.85;margin-top:16px;font-size:16px;text-wrap:pretty}.decisions div{gap:20px}.decisions div+div{margin-top:15px}
+.outlook{background:linear-gradient(150deg,#e5edf2,#eaf2f3);color:var(--ink)}
+.status{color:#75521f;background:#f8efdf;border:1px solid #e1cda9;border-radius:3px;padding:2px 9px;line-height:1.6;font-weight:500;font-size:13px;margin:2px 0 0 4px}
+.hypothesis{display:block;max-width:60em}
+.hypothesis p{color:#304653;margin-top:9px;max-width:56em}
+.trials{border-top:1px solid #c4d5db;margin-top:24px;padding-top:22px;gap:4.8%}
+.trials h4{font-size:18px;color:var(--teal)}
+.trials p{color:#304653;margin-top:8px;line-height:1.8}
+.eyebrow{color:var(--blue);font-size:14px;margin-bottom:12px;letter-spacing:.04em;font-weight:600}.intro-line{display:flex;justify-content:space-between;gap:38px;align-items:end;margin-bottom:28px}.intro-line h2{flex:1.2}.intro-line p{max-width:410px;flex:1;color:#344854}
+footer{font-size:14px;background:#e5edf1;color:#405866}footer .wrap{border-top:1px solid #cddae6;justify-content:space-between;gap:16px;padding:24px 0 30px}footer a{color:var(--accent);white-space:nowrap}
+
+@media(max-width:1120px){:root{--pad:4.3vw}.split{gap:3.8%}.panel{padding:21px 22px}.method{font-size:15px}.method div{gap:14px}.perspective{gap:5%}.metrics{font-size:14px}.identity{gap:12px}.identity span{padding-left:12px}.summary{font-size:16px}}
+@media(max-width:940px){:root{--mast:60px}.identity span{display:none}.heading{margin-bottom:23px}nav{gap:24px}.split,.perspective,.evidence-grid{grid-template-columns:1fr;gap:24px}.split .panel{padding:22px 28px}.panel h4{font-size:20px}.panel-top{margin-bottom:12px}.metrics{font-size:15px}.compare th:first-child{width:35%}.summary{font-size:17px;margin-bottom:18px}.method div{gap:20px}.method div+div{margin-top:12px}.perspective h3 br{display:none}.perspective p{margin-top:12px}.evidence{margin-top:22px}summary{font-size:14px}summary i{margin-inline:12px}.perspective h3,.hypothesis h3{font-size:22px}.block{padding-block:38px}}
+@media(max-width:760px){:root{--pad:5vw;--mast:58px}nav{gap:18px}nav a small{display:none}.triad{grid-template-columns:1fr;gap:19px}.triad p{margin-top:4px}.trials{margin-top:20px;padding-top:21px}.intro-line{display:block}.intro-line p{max-width:34em;margin-top:14px}.disclosure{font-size:0;gap:0;width:15px}.evidence summary{gap:12px}.heading h2,.intro-line h2{font-size:26px}}
+@media(max-width:660px){:root{--mast:90px;--pad:clamp(18px,5.35vw,30px)}.bar{flex-direction:column;align-items:stretch;justify-content:flex-start}.identity{height:47px}.identity strong{font-size:19px}.identity span{display:block;font-size:12px}.bar nav{width:100%;height:43px;justify-content:space-between;gap:0;font-size:clamp(12px,3.43vw,14px)}.block{padding:34px 0}.heading{align-items:flex-start;gap:11px;margin-bottom:20px}.heading h2,.intro-line h2{font-size:clamp(22px,5.85vw,27px);line-height:1.43;text-wrap:balance}.heading .index{font-size:16px;gap:10px;line-height:1.9}.index:after{height:17px}.summary{font-size:16px;line-height:1.8;margin-bottom:18px}.method{font-size:15px}.method div{display:block}.method dt,.method dd{display:inline}.method dt{margin-right:12px}.method div+div{margin-top:13px}.split,.perspective,.evidence-grid{gap:21px}.split .panel{padding:18px 17px 17px}.heading .index{gap:14px}.heading{gap:7px}.panel-top{margin-bottom:10px}.panel h3,.unit{font-size:13px}.panel h4{font-size:17px;margin-bottom:14px}.switch{font-size:12px}.switch button{padding:7px 10px}.compare,.metrics{font-size:14px}.compare tr:first-child td{font-size:13px}th,td{padding:8px 3px}thead th{font-size:12px}.reading{font-size:14px;padding-top:12px}.reading b{margin-right:9px}.metrics span{display:block;font-size:12px;margin:0}.metrics thead th:first-child{width:26%}summary{line-height:1.85;min-height:52px;padding:12px 0}summary i{display:block;height:0;margin:0;border:0}.evidence{margin-top:19px}.inside{padding:7px 0 20px}.inside h4,.trials h4{font-size:16px}.small{font-size:13px}.small thead th{white-space:normal}.small td,.small th{padding-inline:4px}.small th:first-child{padding-left:0}.small tr>:last-child{padding-right:0}.perspective h3,.hypothesis h3{font-size:20px}.perspective h3 br{display:block}.perspective p,.hypothesis p{font-size:15px;margin-top:10px}.status{font-size:12px;margin-top:3px;padding:1px 7px}.intro-line{margin-bottom:21px}.intro-line p{font-size:15px}footer{font-size:12px}footer .wrap{padding:16px 0 21px}}
+@media(max-width:380px){.split .panel{padding:14px 12px}.panel-top{gap:4px}.panel h3{font-size:12px}.switch button{padding:7px 8px;font-size:11px}.panel h4{font-size:16px}.compare,.metrics,.compare tr:first-child td{font-size:13px}.compare tr:first-child td:last-child{font-size:12px}.metrics thead th,.small thead th{font-size:11px}.metrics th,.metrics td{padding-inline:2px}.small{font-size:12px}.heading h2{font-size:21px}.perspective h3,.hypothesis h3{font-size:18px}.perspective h3 br{display:none}.method,.inside p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:14mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{scroll-padding:0}body{font-size:12px}.wrap{width:100%}.bar{height:auto;display:block}.mast{position:static;background:#fff;color:var(--ink);box-shadow:none}.identity span{color:var(--slate);display:block}.bar nav,.switch,.disclosure,.skip,footer{display:none!important}.hero,.outlook{background:#fff;color:var(--ink)}.hero>.wrap,.statement{display:block;padding:0}.hero-main{display:block;padding:16px 0}.statement h1{font-size:31px}.statement h1 br{display:none}.overline{display:none}.lede{margin-top:8px;max-width:none}.hero p,.outlook p,.trials h4,.status,.era-title span,.era-title em,.era-title h2,.present .era-title em,.present .era-title span,.present h2,.outlook .index{color:var(--ink)}.eras{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:0}.eras li,.eras p,.eras b{display:block}.eras b{border:0;padding:0;margin-bottom:3px;font-size:12px}.eras li:after{display:none}.eras li:not(:last-child){padding-bottom:0}.eras li{border:0;border-top:1px solid #a9bacd!important;padding:10px 14px 0 0}.eras li:before{display:none}.era-title{gap:6px}.era-title span,.era-title h2{font-size:15px}.era-title em{font-size:10px}.eras p,.lede,.inside p,.method,.reading,.triad p,.perspective p,.hypothesis p,summary,.small,.metrics,.compare,.compare tr:first-child td,.panel h3,.unit{font-size:11px;line-height:1.6}.block{padding:20px 0}.heading h2{font-size:21px}.heading{margin-bottom:13px}.heading .index{font-size:14px}.summary,.panel h4,.inside h4,.trials h4{font-size:13px;margin:0 0 8px}.panel-top{min-height:0;margin-bottom:5px}.split,.perspective{grid-template-columns:1fr;gap:15px}.method div+div{margin-top:5px}.split .panel{padding:12px}.case-panel{display:grid;grid-template-columns:1fr 1fr;gap:13px}.case-panel .panel-top{grid-column:1 / -1;margin:0}.case[hidden],.case{display:block!important}.case:not([hidden])+.case:not([hidden]){margin:0}th,td,thead th{padding:4px 2px;font-size:11px}.evidence{margin-top:12px}summary{padding:8px 0;min-height:0}.evidence-grid{grid-template-columns:1fr 1fr;gap:20px}.triad{grid-template-columns:repeat(3,1fr);gap:18px}.inside{padding:6px 0 10px}.lane,.insta-project{background:#fff!important}.panel,.work,.triad,details,.perspective,.outlook,table{break-inside:avoid}.lane,.insta-project{break-before:page}.hypothesis h3,.perspective h3{font-size:16px}.trials{margin-top:12px;padding-top:12px}h2,h3,.heading{break-after:avoid}}
+
+/* 飞行器项目：实际媒体与简短项目介绍 */.insta-project{background:#f3f6fa;border-top:1px solid #d6e0e7}.insta-flight{display:grid;grid-template-columns:1.55fr 1fr;gap:30px;align-items:center}.insta-media{margin:0;background:#fff;border:1px solid #d1dde5;border-radius:5px;overflow:hidden;min-width:0}.insta-media video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111820}.insta-media img{display:block;width:100%;height:auto}.insta-media figcaption,.insta-caption{font-size:12px;color:#374f60;line-height:1.6;padding:10px 13px;margin:0}.insta-media a{display:block}.insta-media a:focus-visible,.insta-pairs a:focus-visible{outline-offset:-4px}.insta-copy h3,.insta-data-head h3{font-size:24px;font-weight:500;line-height:1.45;margin:12px 0}.insta-copy p,.insta-data-head p{font-size:16px;line-height:1.75;color:#344854;margin:12px 0}.insta-tag{font-size:12px;letter-spacing:.04em;padding:5px 10px;display:inline-block;background:#e2ecfa;color:#294f80;border-radius:3px}.insta-tag.amber{background:#f8ecd8;color:#75531f}.insta-mini-flow{margin-top:20px;border-top:1px solid #c9d9e4;padding-top:15px;font-size:14px;color:#345e7b;line-height:1.9}.insta-evidence{display:grid;grid-template-columns:2.1fr 1fr 1fr;gap:16px;margin-top:20px;align-items:start}.insta-wide img{aspect-ratio:1900/726;object-fit:contain}.insta-evidence figure:not(.insta-wide) img{aspect-ratio:1;object-fit:contain}.insta-data{margin-top:35px;padding-top:27px;border-top:1px solid #cad9e3}.insta-data-head{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;margin-bottom:20px}.insta-data-head p{max-width:850px}.insta-scale{padding-left:30px;border-left:1px solid #c9d9e4}.insta-scale strong{display:block;font-size:37px;font-weight:500;color:#326e98;white-space:nowrap}.insta-scale span{font-size:13px;color:#344854}.insta-data-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}.insta-pair-heading{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;font-size:14px;color:#344854;margin-bottom:9px}.insta-pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.insta-pairs a{display:block;overflow:hidden;border-radius:4px;border:1px solid #cbd8e0;background:#111}.insta-pairs img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;display:block}.insta-depth-video{margin-top:32px}.insta-depth-video video{aspect-ratio:4/3}
 @media(max-width:1050px){.insta-flight{grid-template-columns:1.3fr 1fr;gap:22px}.insta-evidence{grid-template-columns:1fr 1fr}.insta-wide{grid-column:1/-1}.insta-copy h3,.insta-data-head h3{font-size:22px}}
 @media(max-width:720px){.top{height:auto}.top .wrap{flex-wrap:wrap;gap:8px;padding:10px 0}.top nav{width:100%;justify-content:space-between;gap:10px}.insta-flight,.insta-data-grid{grid-template-columns:1fr;gap:19px}.insta-copy h3,.insta-data-head h3{font-size:22px}.insta-evidence{gap:12px;margin-top:17px}.insta-media figcaption{font-size:12px;padding:8px 10px}.insta-data{margin-top:16px;padding-top:14px}.insta-data-head{grid-template-columns:1fr;gap:12px}.insta-scale{padding:0;border-left:0}.insta-scale strong{font-size:31px;display:inline-block;margin-right:12px}.insta-depth-video{margin-top:0}.insta-pairs{gap:10px}}
-@media print{.insta-flight,.insta-data-grid{display:block}.insta-copy{margin-top:18px}.insta-media{break-inside:avoid}.insta-pairs{max-width:450px}.insta-depth-video{margin-top:15px}}/* ===== 纵向评测方法：四步方法链 + 证据时间链 + 规则/LLM 分工 ===== */.mp-lead{font-size:16px;color:#344854;line-height:1.8;margin:10px 0 24px;max-width:920px}.mp-chain{margin:0;border:1px solid #d5dfe5;background:#fff;padding:24px 26px}.mp-chain>figcaption{font-size:13px;color:#344854;margin-bottom:18px}.mp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:38px}.mp-steps>li{position:relative;background:#f8fafb;border:1px solid #cfdae1;padding:15px 16px 16px}.mp-steps>li:not(:last-child):after{content:'\2192';position:absolute;right:-27px;top:38%;color:#3a8577;font-size:20px;line-height:1}.mp-num{display:block;font-size:12px;letter-spacing:.06em;color:#3a8577;margin-bottom:7px}.mp-steps h3{font-size:17px;font-weight:500;margin:0 0 6px;color:#172936}.mp-steps p{font-size:13px;line-height:1.7;color:#344854;margin:0}.mp-band{margin-top:22px;padding-top:18px;border-top:1px solid #dde6ea}.mp-band-label{display:block;font-size:12px;color:#3a8577;margin-bottom:10px}.mp-timeline{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.mp-timeline span{font-size:13px;background:#e4efec;border:1px solid #b9d2ca;color:#235a4d;padding:5px 10px;white-space:nowrap}.mp-timeline i{color:#3a8577;font-style:normal}.mp-band small{display:block;font-size:11px;color:#546e65;margin-top:9px;line-height:1.6}
+@media print{.insta-flight,.insta-data-grid{display:block}.insta-copy{margin-top:18px}.insta-media{break-inside:avoid}.insta-pairs{max-width:450px}.insta-depth-video{margin-top:15px}}
 
+/* 选道评测项目 */
+.lane .heading{margin-bottom:18px}
+.lane .lead-lane{text-wrap:pretty;margin-bottom:22px}
+.lane-graph{--background:#fff;--foreground:var(--ink);--font-size-base:16px;--viz-series-1:#316eae;--viz-series-2:#518177;background:white;border:1px solid #d1dde4;border-radius:5px;margin:0 0 28px;padding:20px clamp(15px,4vw,60px) 15px;break-inside:avoid}
+.lane-graph #jn-lane-flow{max-width:980px;margin-inline:auto}
+.specimen{padding-top:11px}
+.specimen h3{font-size:16px;font-weight:600;color:var(--teal)}
+.specimen .panel-top{margin:0 0 18px;flex-wrap:wrap}
+.specimen h4{font-size:clamp(17px,1.36vw,20px);line-height:1.55;margin:0 0 18px;text-wrap:pretty}
+.specimen .method div+div{margin-top:12px}
+.lane .split{gap:5%}
+.lane .panel{padding:23px 24px}
+.lane .results .reading{padding-top:13px}
+@media(max-width:1050px){.lane .split{gap:3.6%}.specimen .switch button{padding-inline:10px}}
+@media(max-width:940px){.lane .split{gap:24px}.specimen{padding:0}.lane-graph{--font-size-base:15px}}
+@media(max-width:660px){.lane .heading{margin-bottom:12px}.lane .lead-lane{font-size:15px;line-height:1.75;text-wrap:balance}.perspective p,.hypothesis p,.decisions div{text-wrap:balance}.lane-graph{padding:16px 12px;margin-bottom:22px;--font-size-base:14px}.specimen .panel-top{gap:14px;margin-bottom:14px}.specimen h3{font-size:15px}.specimen .switch{width:100%}.specimen .switch button{flex:1;padding:10px 4px;font-size:13px}.specimen .method{font-size:14px}.specimen h4{margin-bottom:13px}.lane .panel{padding:15px}.lane .split{gap:20px}}
+@media(max-width:360px){.lane-graph{padding:14px 5px;--font-size-base:13px}.lane .panel{padding:14px 12px}.lane .heading{gap:9px}}
+@media print{.lane .sample[hidden]{display:block!important}.lane .sample{break-inside:avoid;margin-bottom:15px}.lane-graph{--font-size-base:13px}}
 
-
-
-
-
-
-
-
-
-
-@media(max-width:900px){.mp-steps{grid-template-columns:1fr 1fr;gap:30px}.mp-steps>li:not(:last-child):after{display:none}}
-@media(max-width:720px){.mp-lead{font-size:15px}.mp-steps{grid-template-columns:1fr;gap:14px}.mp-chain{padding:18px 15px}}.stage-out{color:#3a8577}.vl-arc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:26px 0 0}.vl-arc span{background:#e3efea;border:1px solid #a9c8bd;color:#1f6b58;padding:8px 14px;font-size:14px}.vl-arc i{color:#3a8577;font-style:normal}.vl-arc .vl-arc-end{background:#3c8979;border-color:#3c8979;color:#fff}.mp-rulecov{margin-top:14px;padding-top:12px;border-top:1px solid #dde6ea;font-size:14px;color:#344854;line-height:1.75}.dl-labor{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}.dl-labor>div{border:1px solid #e2d3bf;background:#faf4ea;padding:15px 17px;font-size:14px;color:#5b4a2f;line-height:1.85}.dl-labor>div:nth-child(2){border-color:#d6c7e3;background:#f6f1fb;color:#4b3a5e}.dl-tag{display:inline-block;font-size:12px;padding:3px 9px;margin-right:10px;background:#96601f;color:#fff;border-radius:3px}.dl-tag-dev{background:#7a5aa8}.dl-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}.dl-table th,.dl-table td{padding:12px 14px;border-bottom:1px solid #dde6eb;text-align:left;vertical-align:top}.dl-table thead th{font-size:12px;background:#eef2f6;color:#526875;font-weight:600}.dl-table tbody th{font-weight:600;color:#172936;white-space:nowrap}.dl-table tbody td:last-child{color:#1f6b58;font-weight:500}@media(max-width:720px){.dl-labor{grid-template-columns:1fr}.dl-table{font-size:13px}.dl-table th,.dl-table td{padding:10px 9px}}.dl-status{font-size:12px;font-weight:400;letter-spacing:0;color:#8a6a3a;background:#f8ecd8;border:1px solid #e2c9a0;padding:2px 8px;margin-left:10px;border-radius:3px}.dl-rel{margin-top:18px;padding:16px 18px;background:#eef4f2;border:1px solid #cfe0d9;font-size:15px;color:#235a4d}.dl-rel-concl{font-size:15px}.dl-rel-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #cfe0d9}.dl-rel i{color:#3a8577;font-style:normal}.dl-concl2{margin:14px 0 0;font-size:16px;line-height:1.75;color:#235a4d}.vl-loop{margin:10px 0 0;font-size:13px;color:#3a8577}.hero-arch{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}.ha-layers{display:flex;flex-direction:column;gap:10px}.ha-node{border:1.5px solid;border-radius:10px;padding:13px 15px}.ha-node b{display:block;font-size:15px;margin-bottom:5px}.ha-node small{font-size:12px;line-height:1.6;color:#4a5b66}.ha-app{background:#e4edfc;border-color:#7b9ed4}.ha-app b{color:#2b4b6f}.ha-base{background:#dfefeb;border-color:#64a38d}.ha-base b{color:#235a4d}.ha-bridge{display:flex;justify-content:space-between;font-size:12px;padding:0 6px}.ha-bridge span:first-child{color:#1f6b58}.ha-bridge span:last-child{color:#326e9d}.ha-mech{border:1.5px solid #c5a066;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:154px;align-self:stretch}.ha-mech b{font-size:13px;color:#172936;margin-bottom:4px}.ha-mech span{font-size:12.5px;color:#172936;background:#fff;border:1px solid #e2c9a0;border-radius:5px;padding:3px 8px;text-align:center}.ha-mech i{color:#c5a066;font-style:normal;font-size:12px;line-height:1;text-align:center}.ha-more{grid-column:1/-1;justify-self:start;margin-top:4px;background:#285f60;color:#fff;font-size:13px;padding:8px 16px;border-radius:6px}.ha-more:hover{background:#204f50}</style>
-<style id="version-insight-styles">
-/* Scoped version insight: historical results and case evidence */
-.version-insight{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:#203849}.version-insight .vi-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}.version-insight .vi-kicker{font-size:14px;color:#286b80;margin:0 0 7px;font-weight:600}.vi-kicker span{font-weight:400;color:#526674;margin-left:14px}.version-insight h3{font-size:clamp(23px,2.5vw,30px);line-height:1.4;margin:0 0 7px;font-weight:600;letter-spacing:-.025em}.version-insight .vi-lead{font-size:16px;margin:0;color:#506271}.vi-source{font-size:12px;white-space:nowrap;padding:4px 9px;border:1px solid #d6e1e6;border-radius:4px;color:#60727d}.vi-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:30px;align-items:stretch}.version-insight .vi-flow{margin:0;padding:20px 22px;background:#f0f5f8;border-radius:8px;min-width:0}.vi-flow figcaption{font-size:14px;font-weight:600;color:#486171}.vi-split{display:grid;grid-template-columns:105px 35px minmax(0,1fr);align-items:center;margin:18px 0}.vi-total strong{font-size:48px;line-height:1.15;font-weight:600;color:#326e9d;display:block;letter-spacing:-.04em}.vi-total strong span,.vi-outcome strong span{font-size:14px;margin-left:5px;font-weight:400;letter-spacing:0}.vi-total>b{font-size:14px;font-weight:500;display:block;margin-top:9px}.vi-path{height:122px;display:flex;flex-direction:column}.vi-path i{height:50%;border-left:2px solid #99b3c4;border-top:2px solid #99b3c4;margin-left:8px;position:relative}.vi-path i:first-child{border-top-left-radius:10px}.vi-path i:last-child{border-top:0;border-bottom:2px solid #99b3c4;border-bottom-left-radius:10px}.vi-outcomes{display:grid;gap:12px}.vi-outcome{display:flex;align-items:center;gap:16px;padding:12px 14px;border-radius:5px}.vi-outcome strong{font-size:32px;line-height:1.2;white-space:nowrap}.vi-outcome b{font-size:16px;font-weight:600}.vi-outcome small{display:block;font-size:12px;line-height:1.6;margin-top:3px}.vi-safe{background:#deeeea;color:#226659}.vi-risk{background:#f6e9d6;color:#8a5519}.version-insight .vi-footnote{font-size:12px;color:#5c707d;margin:12px 0 0;line-height:1.7}.vi-case{min-width:0;padding:2px 0}.version-insight .vi-case-label{font-size:12px;color:#617785;margin:0 0 4px}.vi-case h4{font-size:18px;line-height:1.5;margin:0 0 10px;font-weight:600}.vi-case table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;line-height:1.5}.vi-case th,.vi-case td{padding:9px 8px;border-bottom:1px solid #dee6eb;vertical-align:middle}.vi-case th{font-weight:400;color:#526875}.vi-case thead th{font-size:12px;background:#f0f4f7}.vi-case thead th:not(:first-child){color:#326e9d;font-weight:600}.vi-case tbody th{white-space:nowrap}.vi-case td b{color:#8a5519}.vi-grade{font-size:12px;color:#6a5660;background:#f0e8ec;border-radius:3px;padding:2px 10px;font-weight:600}.vi-next{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:17px 0 13px;font-size:14px}.vi-next>span{color:#617481}.vi-next b{font-weight:500;color:#326e9d}.vi-next b:before{content:'↗';margin-right:7px;color:#6b98b5}.vi-details{border-top:1px solid #dce5ea}.vi-details summary{font-size:13px;padding:10px 0;color:#526b7b}.vi-detail-body{font-size:14px;color:#506574;padding-bottom:12px}.vi-detail-body p{margin:9px 0}.vi-stats{display:flex;gap:24px;flex-wrap:wrap;padding:5px 0}.vi-stats b{font-size:22px;font-weight:500;color:#326e9d}.vi-stats span:nth-child(2) b{color:#ac6730}@media(max-width:1000px){.vi-grid{grid-template-columns:1fr;gap:20px}.vi-split{grid-template-columns:115px 50px minmax(0,1fr)}.vi-outcome{padding:13px 18px}.vi-case{padding:0}}@media(max-width:520px){.version-insight .vi-heading{display:block}.vi-source{display:none}.vi-kicker span{display:block;margin:3px 0 0;font-size:12px}.version-insight .vi-flow{padding:15px 12px}.vi-split{grid-template-columns:78px 20px minmax(0,1fr)}.vi-total strong{font-size:37px}.vi-total>b{font-size:12px}.vi-outcome{gap:8px;padding:11px 8px}.vi-outcome strong{font-size:27px}.vi-outcome b{font-size:14px}.vi-outcome strong span{font-size:12px;margin-left:2px}.vi-path i{margin-left:0}.vi-next{gap:8px 17px}.vi-next>span{width:100%}.vi-case th,.vi-case td{padding:9px 5px;font-size:12px}.vi-stats{gap:12px}}
+.lane .lane-detail{margin-top:0}
+.lane .lane-detail>summary{color:var(--teal);font-weight:500}
+.lane .lane-detail>summary .disclosure{gap:0}
+.lane .lane-detail .split{padding:8px 0 0}
+.lane .lane-detail .evidence:last-child{border-bottom:0}
+.lane .lane-detail details:not([open])>summary .disclosure:after{transform:translate(-3px,-2px) rotate(45deg)}
+@media print{.lane .lane-detail,.lane .specimen{break-inside:auto}.lane .lane-detail>summary{display:none}.lane .lead-lane{margin-bottom:12px}}
+#jn-lane-flow{--sheet:var(--background);--ink-jn:var(--foreground);--dim-jn:color-mix(in srgb,var(--foreground) 76%,var(--background));--rim:color-mix(in srgb,var(--foreground) 48%,var(--background));--rule-jn:color-mix(in srgb,var(--foreground) 22%,var(--background));--edge:color-mix(in srgb,var(--foreground) 7%,var(--background));--main-jn:var(--viz-series-1);--back-jn:var(--viz-series-2);--path-jn:color-mix(in srgb,var(--main-jn) 67%,var(--foreground));--ret-jn:color-mix(in srgb,var(--back-jn) 67%,var(--foreground));position:relative;isolation:isolate;container-type:inline-size;font-size:var(--font-size-base,14px);line-height:1.48;text-align:center;color:var(--ink-jn)}
+#jn-lane-flow *{box-sizing:border-box}
+#jn-lane-flow .j-wire{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:-1}
+#jn-lane-flow .j-pipe{padding:3px 0 6px}
+#jn-lane-flow .j-recover{font-size:.91em;color:var(--ret-jn);background:var(--sheet);padding:0 10px;width:fit-content;margin:0 auto 19px;line-height:1.5}
+#jn-lane-flow .j-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;align-items:start}
+#jn-lane-flow .j-top{display:flex;flex-direction:column;align-items:center;gap:8px}
+#jn-lane-flow .j-img{display:block;width:clamp(106px,19cqw,158px);max-width:100%;height:auto;fill:none;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+#jn-lane-flow .j-img :is(path,rect,polygon,line,circle,ellipse){vector-effect:non-scaling-stroke}
+#jn-lane-flow .j-txt{display:grid;justify-items:center;gap:3px}
+#jn-lane-flow .j-key{font-weight:600;line-height:1.46;color:var(--ink-jn)}
+#jn-lane-flow .j-sub{color:var(--dim-jn);font-size:.91em;line-height:1.55;text-wrap:pretty}
+#jn-lane-flow .j-gate{display:flex;align-items:center;justify-content:center;gap:13px;border-block:1px solid color-mix(in srgb,var(--main-jn) 27%,var(--background));padding:10px 18px;width:fit-content;margin:38px auto 0;background:color-mix(in srgb,var(--main-jn) 6%,var(--background));color:var(--path-jn);font-weight:600}
+#jn-lane-flow .j-gate svg{width:29px;height:13px;stroke:var(--path-jn);stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#jn-lane-flow .j-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;align-items:start;margin:37px 3% 0}
+#jn-lane-flow .j-pair .j-sub span{display:inline-block}
+@container(min-width:561px){#jn-lane-flow .j-pair .j-sub span+span:before{content:"·";margin-inline:7px;color:var(--dim-jn)}}
+#jn-lane-flow .j-tail{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:3px 14px;width:fit-content;max-width:100%;margin:39px auto 0}
+#jn-lane-flow .j-tail .j-key{color:var(--path-jn)}
+@container(max-width:560px){
+ #jn-lane-flow .j-row{display:grid;grid-template-columns:1fr;gap:29px;padding-left:22px}
+ #jn-lane-flow .j-top{display:grid;grid-template-columns:38% minmax(0,1fr);gap:16px;align-items:center;text-align:left;justify-items:center}
+ #jn-lane-flow .j-img{width:min(100%,116px)}
+ #jn-lane-flow .j-top .j-txt{justify-self:start;justify-items:start}
+ #jn-lane-flow .j-recover{margin:0 0 16px 21px;padding:0 4px;font-size:.88em}
+ #jn-lane-flow .j-gate{gap:7px;font-size:.93em;padding:10px 7px;width:100%}
+ #jn-lane-flow .j-gate svg{width:19px}
+ #jn-lane-flow .j-pair{margin-inline:0;gap:12px}
+ #jn-lane-flow .j-pair .j-sub span{display:block}
+ #jn-lane-flow .j-tail{display:grid;justify-items:center}
+}
+@container(max-width:340px){
+ #jn-lane-flow .j-gate{padding-inline:2px;gap:4px}
+ #jn-lane-flow .j-key{font-size:.95em}
+ #jn-lane-flow .j-sub{font-size:.88em}
+ #jn-lane-flow .j-gate svg{width:14px}
+}
 </style>
 </head>
-<body>
-<header class="top"><div class="wrap"><a class="mark" href="#home">AI × 真实世界<span>PROJECTS & VISION</span></a><nav aria-label="页面导航"><a href="#projects">01 行为评估</a><a href="#feedback">02 研发反馈</a><a href="#data-loop">03 数据闭环</a><a href="#vision">04 持续学习</a><a href="#insta360">过往经历</a></nav></div></header>
-<main>
-<section class="hero" id="home"><div class="wrap hero-inner"><div><p class="eyebrow">Understanding behavior. Advancing intelligence.</p><h1>理解行为。<br><span>驱动进化。</span></h1><p class="hero-copy">让 AI 理解驾驶行为，完成专业评估，将场景中的问题转化为可行动的研发反馈。<br>从自动驾驶仿真出发，构建面向持续学习的智能研发系统。</p></div><figure class="hero-art"><div class="hero-arch">
-<div class="ha-layers">
-<div class="ha-node ha-app"><b>业务应用（Agent）</b><small>场景挖掘 · 数据质检 · 仿真真值 · 仿真评测 · 版本对比 · 洞察分析</small></div>
-<div class="ha-bridge"><span>&#9650; 共享驾驶理解</span><span>业务反馈 &#9660;</span></div>
-<div class="ha-node ha-base"><b>驾驶语义基座（Family）</b><small>多源数据 &#8594; 场景 / 行为理解 &#8594; 有证据的判断</small></div>
+<body id="home">
+<a href="#main" class="skip">跳到正文</a>
+<header class="mast">
+ <div class="wrap bar">
+  <a class="identity" href="#home"><strong>贾楠</strong><span>自动驾驶 · AI 评测</span></a>
+  <nav aria-label="页面导航">
+   <a href="#projects"><small>01</small>纵向交互</a>
+   <a href="#feedback"><small>02</small>选道评测</a>
+   <a href="#data-loop"><small>03</small>数据闭环</a>
+   <a href="#vision"><small>04</small>持续学习</a>
+   <a href="#insta360">过往经历</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+ <section class="hero" aria-labelledby="subject">
+  <div class="wrap">
+   <div class="hero-main">
+    <div class="statement">
+     <p class="overline">物理 AI<span></span>自动驾驶实践</p>
+     <h1 id="subject">面向持续学习的<br><span>评测与数据基础设施</span></h1>
+     <p class="lede">我主导纵向交互评测与版本对比，<span class="intro-part">设计并<span class="term">打通</span>选道真值生产与开环评测流程。</span><span>版本差异已能<span class="term">追溯到</span>单次驾驶决策。<span class="intro-part">下一步是根据失效模式筛选<span class="term">训练样本</span>。</span></span></p>
+    </div>
+   </div>
+   <ol class="eras" aria-label="我对评测体系演进的判断">
+    <li><div class="era-title"><span>1.0</span><h2>人工时代</h2></div><p><b>验证算法</b><span>专家定义场景、标注真值，程序按规则计分。<span class="role">研发逐例排查退化。</span></span></p></li>
+    <li class="present"><div class="era-title"><span>2.0</span><h2>AI 时代</h2></div><p><b>指导算法迭代</b><span>AI 生成真值、发现评测盲区，产出专项回归集与训练数据配方。<span class="role">专家转向制定标准、抽检与校准。</span></span></p></li>
+    <li><div class="era-title"><span>3.0</span><h2>持续学习时代</h2></div><p><b>驱动模型持续学习</b><span>评测结果转为监督信号或可验证奖励，用于更新策略。<span class="role">人负责设定目标和安全边界。</span></span></p></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="block project" id="projects" aria-labelledby="p-title">
+  <div class="wrap">
+   <div class="heading"><span class="index">01</span><h2 id="p-title">纵向交互评测与版本对比</h2></div>
+   <div class="split">
+    <div class="work">
+     <p class="summary">纵向评测 Agent 对新旧版本分别判档，<span class="clause">逐例识别同档位内的风险变化，再按驾驶任务归纳。</span></p>
+     <dl class="method">
+      <div><dt>时序取证</dt><dd>按对象对齐风险出现、制动、停稳与冲突解除时刻，<span class="clause">计算相对速度和车身净空。</span></dd></div>
+      <div><dt>约束判档</dt><dd>规则明确路权、责任与可选档位，<span class="clause">大模型评估响应时机、避让动作和安全余量。</span></dd></div>
+      <div><dt>版本反馈</dt><dd>纵向响应新增的 17 起自车责任碰撞中，<span class="clause">16 起为他车切入后自车减速不足、带速追尾。</span></dd></div>
+     </dl>
+    </div>
+    <div class="panel case-panel">
+     <div class="panel-top"><h3>同场景对比</h3><div class="switch" role="group" aria-label="选择纵向对比案例" hidden><button type="button" data-case="yield" aria-controls="yield" aria-pressed="true">右转让行</button><button type="button" data-case="brake" aria-controls="brake" aria-pressed="false">切入响应</button></div></div>
+     <div id="yield" class="case">
+      <h4>两版同为 F，碰撞变为带速近碰</h4>
+      <table class="compare" aria-label="右转让行案例的两版结果"><thead><tr><th scope="col">观测项</th><th scope="col">基线版</th><th scope="col">新版</th></tr></thead>
+       <tbody><tr><th scope="row">最近交互</th><td>接触直行车</td><td>净空 0.186 m</td></tr><tr><th scope="row">交互时车速</th><td>1.7 m/s</td><td>1.6 m/s</td></tr><tr><th scope="row">行为判档</th><td>F</td><td>F</td></tr></tbody>
+      </table>
+      <p class="reading"><b>复测重点</b>新版仍侵入直行车优先路径，复查让行时机和冲突点前的减速过程。</p>
+     </div>
+     <div id="brake" class="case">
+      <h4>两版均无碰撞，判档从 A 降至 C</h4>
+      <table class="compare" aria-label="切入响应案例的两版结果"><thead><tr><th scope="col">观测项</th><th scope="col">基线版</th><th scope="col">新版</th></tr></thead>
+       <tbody><tr><th scope="row">风险至制动</th><td>0.8 s</td><td>1.1 s</td></tr><tr><th scope="row">最近物理距离</th><td>1.373 m</td><td>0.068 m</td></tr><tr><th scope="row">行为判档</th><td>A</td><td>C</td></tr></tbody>
+      </table>
+      <p class="reading"><b>复测重点</b>以风险出现时刻对齐两版减速曲线，复查新版为何晚制动 0.3 秒。</p>
+     </div>
+    </div>
+   </div>
+   <details class="evidence">
+    <summary><span>版本对比 <b>523 对</b><i></i>另测 488 例，<b>92.6%</b> 的判档落在人工认可范围内</span><span class="disclosure">分项结果</span></summary>
+    <div class="inside evidence-grid">
+     <table class="small" aria-label="523 对同场景版本对比明细"><thead><tr><th scope="col">驾驶任务</th><th scope="col">回退</th><th scope="col">提升</th><th scope="col">无实质变化</th><th scope="col">待核</th><th scope="col">合计</th></tr></thead>
+      <tbody><tr><th scope="row">纵向响应</th><td>57</td><td>21</td><td>62</td><td>0</td><td>140</td></tr><tr><th scope="row">车辆让行</th><td>48</td><td>15</td><td>94</td><td>2</td><td>159</td></tr><tr><th scope="row">行人及非机动车让行</th><td>81</td><td>27</td><td>115</td><td>1</td><td>224</td></tr></tbody><tfoot><tr><th scope="row">合计</th><td>186</td><td>63</td><td>271</td><td>3</td><td>523</td></tr></tfoot>
+     </table>
+     <div class="detail-copy"><h4>两组独立验证</h4><p>上表按同一场景下的新旧版本配对统计。</p><p>另取 488 例，各判档三轮。1,464 次判断中，1,355 次命中人工认可的任一档位。</p></div>
+    </div>
+   </details>
+  </div>
+ </section>
+
+ <section class="block project lane" id="feedback" aria-labelledby="l-title">
+ <div class="wrap">
+  <div class="heading"><span class="index">02</span><h2 id="l-title"><span>多模态选道真值生产</span><span>与开环评测</span></h2></div>
+  <p class="summary lead-lane">将驾驶评测专家发现问题、主动取证、推理决策和建立评测标准的过程工程化，让 AI 生成的驾驶语义转化为可复用、可验证的评测真值。</p>
+  <figure class="lane-graph" aria-label="选道真值生产、多版本评测与研发反馈流程">
+   <div id="jn-lane-flow" role="group" aria-label="选道真值生产与版本评测。Agent 可按需回查实车证据。签审后，场景标签和可计分真值分别支持场景聚合与同层轨迹比较，两路结果用于版本洞察。">
+<svg class="j-wire" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <marker id="jn-end-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M2 1.5 9 5 2 8.5" stroke="var(--path-jn)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="jn-back-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M2 1.5 9 5 2 8.5" stroke="var(--ret-jn)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ </defs>
+ <g class="j-links" stroke="var(--path-jn)" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+</svg>
+<div class="j-pipe">
+ <div class="j-recover">证据不足时回查原图、裁剪或定向补帧</div>
+ <div class="j-row">
+  <div class="j-top">
+   <svg class="j-img" viewBox="0 0 156 92" aria-hidden="true">
+    <g transform="matrix(1 .22 -.47 .7 35 19)" stroke="var(--rim)" stroke-width="1">
+     <path d="M0 67H112L114 70H2ZM112 0L114 3V70L112 67Z" fill="var(--edge)"/>
+     <rect width="112" height="67" rx="2" fill="var(--sheet)"/>
+     <path d="M8 58H102" stroke="var(--rule-jn)" stroke-width="2"/>
+     <path d="M8 58H65" stroke="var(--main-jn)" stroke-width="2"/>
+     <circle cx="65" cy="58" r="2.5" fill="var(--main-jn)" stroke="none"/>
+    </g>
+    <g transform="matrix(1 .22 -.47 .7 35 9)" stroke="var(--rim)" stroke-width="1">
+     <path d="M0 65H112L114 68H2ZM112 0L114 3V68L112 65Z" fill="var(--edge)"/>
+     <rect width="112" height="65" rx="2" fill="var(--sheet)"/>
+     <path d="M7 52H104M7 58H104" stroke="var(--rule-jn)"/>
+     <path d="M8 55H22L29 51L35 57L43 54L54 55L62 50L68 55H88L95 53L104 54" stroke="var(--back-jn)" stroke-width="1.35"/>
+    </g>
+    <g transform="matrix(1 .22 -.47 .7 35 1)">
+     <path d="M0 64H112L114 67H2ZM112 0L114 3V67L112 64Z" fill="var(--edge)" stroke="var(--rim)"/>
+     <rect width="112" height="64" rx="2" fill="var(--sheet)" stroke="var(--rim)"/>
+     <rect x="6" y="6" width="100" height="51" fill="var(--edge)" stroke="var(--rule-jn)"/>
+     <path d="M6 27H106M11 27V18H23V27M25 27V12H35V27M88 27V15H101V27" stroke="var(--rim)" stroke-width=".85"/>
+     <path d="M7 57L49 27H66L105 57Z" fill="var(--sheet)" stroke="var(--rim)"/>
+     <path d="M41 57L55 27 M72 57L60 27" stroke="var(--rim)" stroke-dasharray="4 3"/>
+     <path d="M40 27V15H81V27" stroke="var(--rim)"/>
+     <rect x="44" y="8" width="32" height="12" rx="1" fill="var(--main-jn)"/>
+     <path d="M49 14H58M64 14H71M68 11L71 14L68 17" stroke="var(--sheet)" stroke-width="1.3"/>
+    </g>
+   </svg>
+   <div class="j-txt"><div class="j-key">实车证据对齐</div><div class="j-sub">视频、导航、控制状态</div></div>
+  </div>
+  <div class="j-top">
+   <svg class="j-img" viewBox="0 0 156 92" aria-hidden="true">
+    <g transform="matrix(1 .22 -.47 .7 40 4)">
+     <path d="M0 79H109L111 82H2ZM109 0L111 3V82L109 79Z" fill="var(--edge)" stroke="var(--rim)"/>
+     <rect width="109" height="79" rx="2" fill="var(--sheet)" stroke="var(--rim)"/>
+     <path d="M8 9H101V42H8Z M8 51H101M8 63H101M8 72H101" stroke="var(--rule-jn)"/>
+     <path d="M23 10L41 42M48 42L65 10M70 42L91 9M8 24L101 32" stroke="var(--rule-jn)" stroke-width="2.4"/>
+     <path d="M14 34L46 30L67 16H91" stroke="var(--main-jn)" stroke-width="2.5"/>
+     <path d="M46 30L71 35H92" stroke="var(--rim)" stroke-width="1.6" stroke-dasharray="4 3"/>
+     <circle cx="46" cy="30" r="4" fill="var(--sheet)" stroke="var(--main-jn)" stroke-width="1.7"/>
+     <path d="M87 12L92 16L87 20" stroke="var(--main-jn)" stroke-width="1.8"/>
+     <path d="M13 51H75M15 63H59" stroke="var(--main-jn)" stroke-width="2.8"/>
+     <path d="M65 63H97" stroke="var(--back-jn)" stroke-width="2.8"/>
+     <path d="M62 46V73" stroke="var(--back-jn)" stroke-dasharray="3 2"/>
+     <path d="M14 70V75M29 70V75M44 70V75M59 70V75M74 70V75M89 70V75" stroke="var(--rim)"/>
+    </g>
+   </svg>
+   <div class="j-txt"><div class="j-key">AI 还原决策</div><div class="j-sub">原导航目标与接管前走势</div></div>
+  </div>
+  <div class="j-top">
+   <svg class="j-img" viewBox="0 0 156 92" aria-hidden="true">
+    <g transform="matrix(1 .22 -.47 .7 39 4)">
+     <path d="M0 79H108L110 82H2ZM108 0L110 3V82L108 79Z" fill="var(--edge)" stroke="var(--rim)"/>
+     <rect width="108" height="79" rx="2" fill="var(--sheet)" stroke="var(--rim)"/>
+     <path d="M15 72L30 8H97L99 72Z" fill="var(--edge)"/>
+     <path d="M8 72L24 8M15 72L30 8M99 72L97 8M103 72L102 8" stroke="var(--rim)" stroke-width=".95"/>
+     <path d="M43 72L52 8M71 72L74 8" stroke="var(--rim)" stroke-dasharray="5 4" stroke-width="1.3"/>
+     <path d="M48 59L54 16L71 16L69 59Z" fill="color-mix(in srgb,var(--main-jn) 20%,var(--background))" stroke="var(--main-jn)" stroke-width="1.2"/>
+     <path d="M48 59L69 59" stroke="var(--main-jn)" stroke-width="3"/>
+     <path d="M59 46L61 30H56M59 27L56 30L59 33M85 46V30H80M83 27L80 30L83 33M36 45L39 29M35 32L39 29L41 33" stroke="var(--rim)" stroke-width="1.35"/>
+     <g stroke="var(--main-jn)" fill="var(--sheet)"><circle cx="48" cy="59" r="2"/><circle cx="69" cy="59" r="2"/><circle cx="54" cy="16" r="2"/><circle cx="71" cy="16" r="2"/></g>
+    </g>
+   </svg>
+   <div class="j-txt"><div class="j-key">AI 取证与目标裁决</div><div class="j-sub">目标优选、选区与入口边</div></div>
+  </div>
+ </div>
+ <div class="j-gate">
+  <span>地面投影与校验</span><svg aria-hidden="true"><line x1="1" y1="6.5" x2="96%" y2="6.5" marker-end="url(#jn-end-arrow)"/></svg>
+  <span>AI 复核</span><svg aria-hidden="true"><line x1="1" y1="6.5" x2="96%" y2="6.5" marker-end="url(#jn-end-arrow)"/></svg>
+  <span>人工签审</span>
+ </div>
+ <div class="j-pair">
+  <div class="j-txt"><div class="j-key">场景发布与索引</div><div class="j-sub"><span>AI 生成五维标签</span><span>按驾驶任务聚合</span></div></div>
+  <div class="j-txt"><div class="j-key">评测真值与开环回灌</div><div class="j-sub"><span>固定入口与时间窗</span><span>E2E、PNC 同层对比</span></div></div>
+ </div>
+ <div class="j-tail"><div class="j-key">AI 版本洞察</div><div class="j-sub">识别集中回退，定位行为差异，生成复测清单</div></div>
 </div>
-<div class="ha-mech"><b>持续学习的反馈机制</b><span>驾驶问题</span><i>&#8595;</i><span>理解与判断</span><i>&#8595;</i><span>改进与验证</span><i>&#8595;</i><span>下一轮 &#8635;</span></div>
-<a class="ha-more" href="architecture.html">查看整体架构 &#8594;</a>
-</div></figure></div></section>
-
-<!-- 项目一：任务、证据和评估方法 -->
-<section class="block" id="projects"><div class="wrap"><p class="eyebrow">01 / AI 行为评估</p><div class="intro-line"><h2>准确评价驾驶行为，<br>是智能反馈的起点。</h2><p>同样是减速，可能是合理让行，也可能是过度保守；同样是近距离通过，可能是正常交互，也可能是主动抢行。</p></div><p class="project-intro">纵向评测 Agent 结合场景任务、主要交互对象和行为时序，理解驾驶行为的合理性，输出评价结论与关键依据，为版本对比和问题分析提供基础。</p><figure class="accuracy-chart"><figcaption><span class="eyebrow">历史测试结果 / 纵向三类</span><h3>把判断能力，交给实际案例检验。</h3><p>488 个案例，每案运行三轮，对照人工参考检查评测结果。</p></figcaption><div class="accuracy-grid"><div class="bars"><div class="bar-row"><div class="bar-label"><span>行人及非机动车让行</span><small>213 个案例</small></div><div class="bar-track"><div class="bar-fill" style="width:85.6%"></div></div><strong>85.6%</strong></div><div class="bar-row"><div class="bar-label"><span>车辆让行</span><small>148 个案例</small></div><div class="bar-track"><div class="bar-fill" style="width:97.5%"></div></div><strong>97.5%</strong></div><div class="bar-row"><div class="bar-label"><span>纵向响应</span><small>127 个案例</small></div><div class="bar-track"><div class="bar-fill" style="width:98.4%"></div></div><strong>98.4%</strong></div><div class="bar-axis"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div><div class="overall"><strong>92.6<span>%</span></strong><h4>整体加权一致率</h4><p>1,355 / 1,464 次评价<br>命中人工参考</p></div></div><p class="chart-takeaway">车辆让行与纵向响应已取得较高一致率；行人及非机动车让行仍有更大的提升空间。分场景验证，让能力与改进方向同时可见。</p><p class="chart-note">历史测试口径：评测档位命中人工给定的允许档位集合。以上结果对应已测试的纵向三类任务。</p></figure><details class="detail"><summary>查看三轮测试数据</summary><div class="detail-body"><div class="table-scroll"><table class="test-table"><thead><tr><th>场景类别</th><th>第一轮命中</th><th>第二轮命中</th><th>第三轮命中</th></tr></thead><tbody><tr><td>行人及非机动车让行</td><td>182 / 213</td><td>184 / 213</td><td>181 / 213</td></tr><tr><td>车辆让行</td><td>144 / 148</td><td>146 / 148</td><td>143 / 148</td></tr><tr><td>纵向响应</td><td>125 / 127</td><td>125 / 127</td><td>125 / 127</td></tr></tbody></table></div><p>三轮累计 1,355 / 1,464 次命中。该结果为历史测试记录；新版本与新增场景需要独立验证。</p></div></details><div class="method-section">
-<h3>判断为什么能够成立？</h3>
-<p class="mp-lead">不是更多阈值，而是一套理解驾驶行为的方法——先明确应尽义务，再沿关键对象的因果时间链，判断自车是否合理响应风险与过程质量。纵向三类共享的不是机械规则，而是同一套理解方法。</p>
-<figure class="mp-chain">
-<figcaption>判断方法的四个环节</figcaption>
-<ol class="mp-steps">
-<li><span class="mp-num">01 / 任务分类</span><h3>明确义务</h3><p>把场景归入正确类别，明确关键对象与自车应尽义务。</p></li>
-<li><span class="mp-num">02 / 因果证据</span><h3>按对象取证</h3><p>沿关键对象提取可复核事实，组织完整交互过程。</p></li>
-<li><span class="mp-num">03 / 专属语义</span><h3>转为语义</h3><p>把事实转成该类别专属的驾驶语义。</p></li>
-<li><span class="mp-num">04 / 综合判定</span><h3>规则约束 + AI 判断</h3><p>明确边界由规则约束，复杂交互由 AI 结合语义与证据判断。</p></li>
-</ol>
-<div class="mp-band">
-<span class="mp-band-label">证据链 · 同一对象、按时间组织</span>
-<div class="mp-timeline"><span>风险出现</span><i>&#8594;</i><span>自车响应</span><i>&#8594;</i><span>让出空间</span><i>&#8594;</i><span>冲突解除</span><i>&#8594;</i><span>最终结果</span></div>
-<small>同一对象按时间组织；不同对象的证据不跨接成虚假因果链。</small>
 </div>
-</figure>
+  </figure>
+  <details class="evidence lane-detail">
+   <summary><span>选道案例与版本对比</span><span class="disclosure" aria-hidden="true"></span></summary>
+   <div class="split">
+   <article class="work specimen">
+    <div class="panel-top"><h3>Agent 取证与裁决</h3>
+     <div class="switch" role="group" aria-label="选道案例" hidden>
+      <button type="button" aria-controls="time" aria-pressed="true">定向补帧</button>
+      <button type="button" aria-controls="targets" aria-pressed="false">目标优选</button>
+      <button type="button" aria-controls="driver" aria-pressed="false">接管归属</button>
+     </div>
+    </div>
+    <div aria-live="polite">
+     <div id="time" class="sample">
+      <h4>两车道展宽为三车道，前车遮挡中间入口</h4>
+      <dl class="method">
+       <div><dt>证据缺口</dt><dd>前一帧看不清入口，后一帧已错过驶入时机。车道展宽后，编号也可能改变。</dd></div>
+       <div><dt>主动取证</dt><dd>Agent 沿车道边界跨帧核对，在第 39 至 40 秒补取入口清晰且仍可驶入的画面。</dd></div>
+       <div><dt>真值判据</dt><dd>只在仍可驶入的时间窗内计分。后续清晰画面仅用于定位入口。</dd></div>
+      </dl>
+     </div>
+     <div id="targets" class="sample">
+      <h4>两条车道都可左转，优选 2 号道</h4>
+      <dl class="method">
+       <div><dt>候选范围</dt><dd>自车在 1 号道。原始导航、地面箭头与道路拓扑表明，2、3 号道均可左转。</dd></div>
+       <div><dt>目标裁决</dt><dd>选 2 号道可少变一次道，也没有证据表明 3 号道下游衔接更好。</dd></div>
+       <div><dt>真值判据</dt><dd>分别标注可行集和优选集，允许并列优选。未选最优路径也可能合规。</dd></div>
+      </dl>
+     </div>
+     <div id="driver" class="sample">
+      <h4>接管前已偏航，驾驶员纠回地面口</h4>
+      <dl class="method">
+       <div><dt>原始任务</dt><dd>原导航要求右转后进入左侧地面道路，本例只评出弯后的分支选择。</dd></div>
+       <div><dt>控制归属</dt><dd>车辆持续趋向右侧高架口。人工复核确认，驾驶员在完全驶入前接管纠偏。</dd></div>
+       <div><dt>真值判据</dt><dd>计分窗口止于接管时刻。比较两版此前的规划能否进入地面口，最终去向另记。</dd></div>
+      </dl>
+     </div>
+    </div>
+   </article>
+   <div class="panel results">
+     <div class="panel-top"><h3>偏航回放 · 版本对比</h3><span class="unit">单位　例</span></div>
+     <h4>最终规划新增命中 21 例，回退 19 例</h4>
+     <table class="metrics" aria-label="偏航回放三种评测口径的版本变化">
+      <thead><tr><th scope="col">规划层与判据</th><th scope="col">共同可判</th><th scope="col">新增</th><th scope="col">回退</th><th scope="col">净变化</th></tr></thead>
+      <tbody><tr><th scope="row">E2E <span>至少一次</span></th><td>1,504</td><td>29</td><td>35</td><td>−6</td></tr><tr class="focus"><th scope="row">PNC <span>至少一次</span></th><td>1,395</td><td>21</td><td>19</td><td>+2</td></tr><tr><th scope="row">PNC <span>连续三次</span></th><td>1,395</td><td>23</td><td>7</td><td>+16</td></tr></tbody>
+     </table>
+     <p class="reading"><b>研发反馈</b>PNC 连续命中改善。但在两版均未命中的 1,300 例中，旧版更近 104 例，新版更近 74 例（整窗平均框外距离差 ≥ 0.25 米）。按入口与规划发布时间，分别复查选道稳定性和纠偏能力。</p>
+    </div>
+  </div>
+  <details class="evidence">
+    <summary><span>两批共 <b>614 例</b><i></i>签审发布 <b>575 例</b><i></i>其中 <b>571 例</b>有地面选区</span><span class="disclosure">生产与计分口径</span></summary>
+    <div class="inside triad">
+     <div><h4>真值发布</h4><p>依据相机标定和车辆位姿将选区投影至路面，4 例仅保留二维证据。按道路场景、导航动作、选择对象、目标相对位置和特殊条件打标，发布后回读校验。</p></div>
+     <div><h4>判定条件</h4><p>规划须正向穿过入口并深入至少 2 米，必要时覆盖至实车问题点。覆盖不足记为不可判。连续命中要求相邻三次发布的规划均命中。</p></div>
+     <div><h4>样本边界</h4><p>另取 2,827 条偏航回放，其中 1,482 条有最终规划（PNC）共同计分帧，1,395 条两版均可判。端到端输出（E2E）单独配对，跨层归因须逐例对齐。</p></div>
+     <p class="extra"><b>正常场景回归</b>435 条正常回放中，PNC 两版共同可判 251 条。4 条仅新版触发相对实车的持续偏移告警，需复核路径合理性。</p>
+    </div>
+   </details>
+   <details class="evidence">
+    <summary><span>代码排查<i></i>7 例均可排除转向惩罚系数调整的影响</span><span class="disclosure">排查记录</span></summary>
+    <div class="inside triad">
+     <div><h4>候选解释</h4><p>另一批回放中，多车道转向惩罚系数发生变化。我把代码触发条件转为日志检查项。</p></div>
+     <div><h4>运行证据</h4><p>核对 7 例、两版共 14 次运行日志，均未触发该逻辑。</p></div>
+     <div><h4>下一步复测</h4><p>固定模型权重，逐项回退已触发的改动，重跑后比较候选路径、代价和排序。</p></div>
+    </div>
+   </details>
+  </details>
+ </div>
+</section>
+ <section class="block loop" id="data-loop" aria-labelledby="d-title">
+  <div class="wrap">
+   <div class="heading"><span class="index">03</span><h2 id="d-title">数据闭环与评测基线</h2></div>
+   <div class="perspective">
+    <div><h3>评测驱动的数据引擎</h3>
+     <p>我计划将实车切入片段按相对速度和间距分组，对比制动时机，再根据训练集缺口确定补样比例。</p>
+     <p>模型换代时，保留驾驶语义、原始证据和回归基线。先用同一批反例比较覆盖率与严重漏判率，再结合每条合格样本的成本和审核用时，决定能否减少画框与复核。</p>
+    </div>
+    <dl class="method decisions">
+     <div><dt>工程验证</dt><dd>选道真值生产通过 <b>107 项</b>离线回归。固定目标和时间窗后，重新转换 E2E 输出，<b>2,796 组</b>计分结果逐例一致。</dd></div>
+     <div><dt>质量回流</dt><dd>抽检发现一处漏报。选区规整后横移约 <b>0.91 m</b>，侵入邻道。增加横移量与原框覆盖损失检查后，同批两例转入复核。</dd></div>
+     <div><dt>分流设计</dt><dd>发版门禁只拦截明确的安全违规和高置信退化。数据筛查优先扩大覆盖，存疑样本转人工复核。</dd></div>
+    </dl>
+   </div>
+   <details class="evidence">
+    <summary><span>成本取舍<i></i>降至 1080p 后，一次补图抵消首轮收益</span><span class="disclosure">实验记录</span></summary>
+    <div class="inside evidence-grid">
+     <table class="small" aria-label="六例画框输入量对照"><thead><tr><th scope="col">同一组 6 例</th><th scope="col">未缓存输入 token</th><th scope="col">相对基线</th></tr></thead><tbody><tr><th scope="row">4K 原图基线</th><td>338,651</td><td>—</td></tr><tr><th scope="row">1080p 首轮</th><td>287,265</td><td>−15.2%</td></tr><tr><th scope="row">含 1 例 4K 返工</th><td>357,817</td><td>+5.7%</td></tr></tbody></table>
+     <div class="detail-copy"><h4>按合格交付计算成本</h4><p>窄桥选区未覆盖完整桥面，补图后未缓存输入量反增 5.7%，本轮保留 4K。成本还需计入重试、计算和人审。</p></div>
+    </div>
+   </details>
+  </div>
+ </section>
 
-<details class="detail"><summary>四环节展开与方法细节</summary><div class="detail-body">
-<p><b>第一步 · 任务分类：</b>把场景归入正确的类别，明确关键对象与自车应尽义务。行人及非机动车让行、车辆让行和纵向响应面对的责任关系不同，相同的速度、距离或碰撞结果，可能具有完全不同的含义。</p>
-<p><b>第二步 · 因果证据：</b>从仿真数据中提取可复核事实，并按关键对象分别组织完整交互过程——风险何时出现、自车何时响应、是否真正让出空间、冲突是否解除、最终发生了什么。不同对象、不同阶段的证据不能拼成一条虚假的因果链。</p>
-<p><b>第三步 · 专属语义：</b>把事实转成该类别专属的驾驶语义，例如主动制造冲突、让行后仍阻挡路径、及时化解风险、响应不足或无需求时过度反应。碰撞、停车、减速度和最近距离都不是脱离场景即可直接定档的单一答案。</p>
-<p><b>理解仿真：</b>自车形成闭环、其他参与者主要沿原始记录开环回放，需要辨别交互歧义及可能影响评价的回放伪影。</p>
-<p><b>第四步 · 综合判定：</b>明确边界由规则约束，复杂交互由 AI 结合语义与证据判断；仍需综合时机、余量和过程质量的边界情况，在允许范围内给出理由。规则保证安全底线与判断一致性，AI 负责理解复杂上下文。</p>
-<p><b>持续迭代：</b>由正反例与全量回归保护方法的持续改进，而不是堆叠更多阈值。</p>
-<p class="mp-rulecov"><b>方法之外 · 规则覆盖：</b>现有规则可直接定档的案例占比（历史测试）——行人及非机动车让行 18.6% · 车辆让行 31.1% · 纵向响应 17.8%。其余案例需要理解。</p></div></details>
-</div><section class="version-insight" id="version-insight" aria-labelledby="vi-title">
-<div class="vi-heading"><div><p class="vi-kicker">版本洞察 <span>523 组纵向对比 · 聚焦 224 组 行人及非机动车让行</span></p><h3 id="vi-title">从版本差异，看见残余风险。</h3><p class="vi-lead">碰撞解除后，严重交互风险仍可能存在。</p></div><span class="vi-source">历史对比结果</span></div>
-<div class="vi-grid">
-<figure class="vi-flow"><figcaption>责任碰撞解除后的行为去向</figcaption><div class="vi-split"><div class="vi-total"><strong>22<span>组</span></strong><b>责任碰撞解除</b></div><div class="vi-path" aria-hidden="true"><i></i><i></i></div><div class="vi-outcomes"><div class="vi-outcome vi-safe"><strong>10<span>组</span></strong><div><b>安全让行</b><small>停稳或保留充分余量</small></div></div><div class="vi-outcome vi-risk"><strong>12<span>组</span></strong><div><b>严重残余风险</b><small>极近通过 · 高速抢行 · 过早起步</small></div></div></div></div><p class="vi-footnote">同批 224 组案例另有 <b>16 组</b>新增自车责任碰撞。</p></figure>
-<div class="vi-case"><p class="vi-case-label">真实匿名案例</p><h4>同为 F，行为变化仍值得追踪。</h4><table><thead><tr><th scope="col">行为证据</th><th scope="col">Base</th><th scope="col">Candidate</th></tr></thead><tbody><tr><th scope="row">交互后果</th><td>与行人责任碰撞</td><td>无接触，极近通过</td></tr><tr><th scope="row">速度</th><td>约 4 m/s</td><td>约 6 m/s</td></tr><tr><th scope="row">最小间距</th><td>发生接触</td><td><b>＜ 2 cm</b></td></tr><tr><th scope="row">评测档位</th><td><span class="vi-grade">F</span></td><td><span class="vi-grade">F</span></td></tr></tbody></table><p class="vi-footnote">实际碰撞 → 高速极近冲突；数值来自该仿真案例。</p></div>
-</div>
-<div class="vi-next"><span>下一轮重点验证</span><b>停车保持</b><b>通过余量</b><b>二次起步时机</b></div>
-<details class="vi-details"><summary>查看完整分布与分析口径</summary><div class="vi-detail-body"><div class="vi-stats"><span><b>82</b> 提升</span><span><b>55</b> 回退</span><span><b>86</b> 无实质变化</span><span><b>1</b> 待复核</span></div><p>224 组 行人及非机动车让行案例占全部 523 组纵向对比的 42.8%。提升／回退分布与责任碰撞变化属于不同统计维度。</p><p>对齐两版任务、关键对象、行为过程与后果，归纳跨案例的行为模式与分化条件；确定性程序校验数量、案例引用和证据链。行为规律用于指导验证，不直接推断代码根因。</p><p>523 组为版本对比规模，与上方 488 个一致性测试案例分别统计。</p></div></details>
-</section></div></section>
-
-<!-- 项目二：下方 stages 数据集中保存六个环节的展示文案 -->
-<section class="block feedback" id="feedback"><div class="wrap"><p class="eyebrow">02 / 自动化研发反馈</p><div class="intro-line"><h2>从“应该走哪里”，<br>到“版本为什么发生变化”。</h2><p>选道研究将 AI 的作用进一步向前、向后延伸：向前理解道路与导航任务，生成参考 GT；向后连接仿真评测、版本差异和代码变更，形成完整的自动化研发反馈。</p></div><figure class="dependency"><figcaption>系统流程示意：参考 GT 与仿真结果汇合</figcaption><div class="input-branches"><div class="input-branch"><div class="branch-source">道路画面 · 导航意图 · 交通约束</div><div class="down" aria-hidden="true">↓</div><div class="branch-process">AI 理解与推理</div><div class="down" aria-hidden="true">↓</div><div class="branch-result">可行与优选车道参考 GT<small>可行与优选车道 · 依据 · 适用范围 · 疑难</small></div></div><div class="input-branch"><div class="branch-source">同一场景 · 算法版本 A / B</div><div class="down" aria-hidden="true">↓</div><div class="branch-process">仿真运行</div><div class="down" aria-hidden="true">↓</div><div class="branch-result">两版行为与运行结果<small>实际选道 · 位置或时间 · 运行信息</small></div></div></div><div class="merge-bracket" aria-hidden="true"></div><div class="down merge-arrow" aria-hidden="true">↓</div><div class="merged-evaluation"><strong>自动化评测</strong><span>参考 GT + 两版仿真结果</span></div><div class="down" aria-hidden="true">↓</div><div class="downstream"><div>版本差异洞察</div><span aria-hidden="true">→</span><div>日志与 commit diff 关联</div><span aria-hidden="true">→</span><div>自动化研发反馈</div></div></figure><p class="flow-mainline">GT 回答应该走哪里，评测判断实际走得如何，洞察分析解释值得关注的变化。</p><details class="detail"><summary>各环节说明</summary><div class="detail-body"><p><b>01 AI 场景分析：</b>结合原始道路画面、导航意图、标识与交通约束，判断哪些车道可行、哪些更加合适。存在多个合理选择时保留候选；无法可靠判断时反馈疑难。<br><span class="stage-out">输出：可行车道、优选车道、选择依据、适用范围。</span></p><p><b>02 仿真运行：</b>在同一场景中运行算法版本 A / B，获得实际选道行为及运行信息，为后续评价与分析提供可比较的结果。<br><span class="stage-out">输出：两版行为、轨迹与运行日志。</span></p><p><b>03 自动化评测：</b>将参考 GT 与仿真行为按位置或时间对应，判断算法是否完成当前驾驶任务，形成有证据支撑的评价。<br><span class="stage-out">输出：行为评价、问题与关键证据。</span></p><p><b>04 版本洞察：</b>比较两版算法的评价与行为过程，识别改善、退化和需要深入分析的差异，组织研发关注点。<br><span class="stage-out">输出：变化方向、关键案例与问题线索。</span></p><p><b>05 代码关联：</b>结合运行日志和 commit diff，定位可能相关的实现变化，提出原因假设与验证方向。<br><span class="stage-out">输出：相关代码、行为证据、原因假设。</span></p><p><b>06 研发反馈：</b>汇总问题、证据、相关变更及验证建议，自动形成研发可阅读、可追踪的分析反馈。<br><span class="stage-out">输出：问题摘要、证据链与验证建议。</span></p></div></details></div></section>
-
-
-
-
-
-<section class="block data-loop" id="data-loop"><div class="wrap">
-<p class="eyebrow">03 / 数据闭环 AI 化<span class="dl-status">未来趋势</span></p>
-<div class="intro-line"><h2>让驾驶理解，<br>成为数据闭环的共同能力。</h2><p>数据挖掘、数据质检、路测分析、仿真评测等数据闭环链路都有着共通的驾驶判断。这些判断目前仍以人工为主导、并分散在各环节：成本高、一致性差，且难以沉淀与复用。</p></div>
-<div class="dl-labor">
-<div><span class="dl-tag">外包人力</span>数据采集 · 人工质检 · 问题分析 · 仿真标注和分析</div>
-<div><span class="dl-tag dl-tag-dev">研发人力</span>流程搭建 · App 开发 · 回传 trigger 开发 · 仿真 metric 开发</div>
-</div>
-<table class="dl-table"><thead><tr><th>环节</th><th>过去（人工反复判断）</th><th>共享后（方向）</th></tr></thead><tbody>
-<tr><th>数据采集 / 挖掘</th><td>外包人力采集</td><td>语义检索，按需定向采集</td></tr>
-<tr><th>数据质检</th><td>人工 + 外包</td><td>自动质检 + 人工疑难裁决与抽检校准</td></tr>
-<tr><th>路测问题分析</th><td>人工分析、分类</td><td>行为理解自动归类</td></tr>
-<tr><th>仿真评测</th><td>人工标注和结果分析</td><td>自动评测与归因</td></tr>
-</tbody></table>
-<div class="dl-rel"><div class="dl-rel-concl">统一的 AI 理解底层基座，赋能全链路：数据闭环从【人力驱动】变成【AI 驱动】 ：</div><div class="dl-rel-line"><span>原始数据</span><i>&#8594;</i><span>场景与行为理解</span><i>&#8594;</i><span>语义化记录</span><i>&#8594;</i><span>数据闭环（挖掘、质检、分析与评测等）</span></div></div>
-</div></section>
-<section class="vision" id="vision"><div class="wrap"><p class="eyebrow">04 / 从仿真评测到持续学习<span class="dl-status">未来愿景</span></p><h2>让每一次仿真，<br>成为下一次算法进化的信号。</h2><p class="statement">行为理解与评测先发现问题、形成改进信号；据此推动数据或算法改进；再用新版本评测验证收益。当前这一步主要由研发推动——进一步把验证过的改进沉淀为训练信号、反哺模型更新并自动复评，闭环就从“持续迭代”走向“持续学习”。</p>
-<div class="vl-arc"><span>理解与评价</span><i>&#8594;</i><span>形成改进信号</span><i>&#8594;</i><span>推动数据或算法改进</span><i>&#8594;</i><span>验证真实收益</span><i>&#8594;</i><span>反哺训练与模型更新</span><i>&#8594;</i><span class="vl-arc-end">持续学习</span></div><p class="vl-loop">&#8635; 反馈回流、循环迭代：模型随数据持续更新，才叫持续学习。</p><div class="horizons"><article><small>已经落地</small><h3>理解与反馈</h3><p>纵向三类行为评测、红绿灯场景研究与选道研发反馈，已在真实研发中落地。</p></article><article><small>下一阶段</small><h3>改进与验证</h3><p>扩展到更多类别，并连接训练与模型更新，算法迭代与发版，以复测结果验证改进是否有效。</p></article><article><small>长期方向</small><h3>持续学习系统</h3><p>模型随数据持续更新、且不退化；从自动驾驶出发，迁移到机器人及其他智能系统。</p></article></div><div class="future-fields">以行为理解为核心，以准确评估为基础，以可验证的改进为目标。</div></div></section>
-
-<section class="block insta-project" id="insta360"><div class="wrap"><p class="eyebrow">飞行器与视觉算法仿真</p><div class="intro-line"><h2>飞行器闭环仿真<br>与合成训练数据</h2><p>将渲染、传感器、动力学与真实算法连接起来，支持飞行器研发迭代、视觉算法验证与训练数据生成。</p></div><div class="insta-flight"><figure class="insta-media"><video controls playsinline preload="none" poster="assets/insta360/flight-scene.webp" aria-label="全链路 VSLAM 与飞控算法闭环演示"><source src="assets/insta360/flight-loop.mp4" type="video/mp4">当前浏览器无法播放视频，请<a href="assets/insta360/flight-loop.mp4">打开视频文件</a>。</video><figcaption>全链路 VSLAM + 飞控算法闭环演示</figcaption></figure><div class="insta-copy"><span class="insta-tag">飞行器闭环仿真</span><h3>真实算法，在仿真中运行。</h3><p>基于 Unity HDRP 渲染管线搭建多目全景 SLAM 与飞控算法闭环仿真引擎，实现鱼眼相机、IMU、动力学及算法实时联动。</p><p>支持飞行器算法的研发迭代，接入 EVO，对照仿真真值评估真实算法的运行效果。</p><div class="insta-mini-flow">环境与传感器 → vSLAM / 飞控 → 动力学更新 → 环境反馈</div></div></div><div class="insta-evidence"><figure class="insta-media insta-wide"><a href="assets/insta360/vslam-running.png" target="_blank" rel="noopener" aria-label="打开多目全景 SLAM 运行原图"><img src="assets/insta360/vslam-running.webp" alt="仿真林间环境与多目鱼眼图像中的特征跟踪画面" loading="lazy" decoding="async" width="1900" height="726"></a><figcaption>多目全景 SLAM 运行：仿真画面与鱼眼特征跟踪</figcaption></figure><figure class="insta-media"><a href="assets/insta360/evo-vio-imu.png" target="_blank" rel="noopener" aria-label="打开 VIO IMU 轨迹对照原图"><img src="assets/insta360/evo-vio-imu.png" alt="vio_imu 估计轨迹与 groundtruth 真值轨迹对照" loading="lazy" decoding="async" width="600" height="600"></a><figcaption>EVO 轨迹对照 · vio_imu / groundtruth</figcaption></figure><figure class="insta-media"><a href="assets/insta360/evo-vio-mono.png" target="_blank" rel="noopener" aria-label="打开 VIO Mono SLAM 轨迹对照原图"><img src="assets/insta360/evo-vio-mono.png" alt="vio_mono_slam 估计轨迹与 groundtruth 真值轨迹对照" loading="lazy" decoding="async" width="600" height="600"></a><figcaption>EVO 轨迹对照 · vio_mono_slam / groundtruth</figcaption></figure></div><div class="insta-data"><div class="insta-data-head"><div><span class="insta-tag amber">传感器与训练数据</span><h3>模拟成像过程，生成训练真值。</h3><p>实现相机畸变及 Rolling Shutter 仿真，支持防抖算法测试；生成万张级鱼眼深度数据，支持深度估计模型研究。</p></div><div class="insta-scale"><strong>万张级</strong><span>鱼眼深度训练数据</span></div></div><div class="insta-data-grid"><div><div class="insta-pair-heading"><span>鱼眼图像</span><span>对应深度图</span></div><div class="insta-pairs"><a href="assets/insta360/fisheye-rgb.jpg" target="_blank" rel="noopener" aria-label="打开第一组鱼眼图像"><img src="assets/insta360/fisheye-rgb.jpg" alt="第一组鱼眼渲染图像" loading="lazy" decoding="async" width="512" height="512"></a><a href="assets/insta360/fisheye-depth.png" target="_blank" rel="noopener" aria-label="打开第一组深度图"><img src="assets/insta360/fisheye-depth.png" alt="第一组对应的深度输出图" loading="lazy" decoding="async" width="512" height="512"></a><a href="assets/insta360/fisheye-rgb-2.jpg" target="_blank" rel="noopener" aria-label="打开第二组鱼眼图像"><img src="assets/insta360/fisheye-rgb-2.jpg" alt="第二组鱼眼渲染图像" loading="lazy" decoding="async" width="512" height="512"></a><a href="assets/insta360/fisheye-depth-2.png" target="_blank" rel="noopener" aria-label="打开第二组深度图"><img src="assets/insta360/fisheye-depth-2.png" alt="第二组对应的深度输出图" loading="lazy" decoding="async" width="512" height="512"></a></div><p class="insta-caption">原始图像与深度输出成对展示，点击图片查看原图。</p></div><figure class="insta-media insta-depth-video"><video controls playsinline preload="none" aria-label="深度真值提取演示"><source src="assets/insta360/depth-generation.mp4" type="video/mp4">当前浏览器无法播放视频，请<a href="assets/insta360/depth-generation.mp4">打开视频文件</a>。</video><figcaption>深度真值提取演示</figcaption></figure></div></div></div></section>
-</main><footer class="end"><div class="wrap"><span>项目成果与研究愿景</span><a href="#home">回到顶部 ↑</a></div></footer>
-
-</body></html>
+ <section class="block outlook" id="vision" aria-labelledby="v-title">
+  <div class="wrap">
+   <div class="heading"><span class="index">04</span><h2 id="v-title">持续学习</h2><span class="status">下一步验证</span></div>
+   <div class="hypothesis">
+    <h3>从训练选样到策略更新</h3>
+    <p>将选道真值转为轨迹监督信号，保留决策窗口内的多个可行入口与优选目标。根据复评结果调整下一轮训练。</p>
+   </div>
+   <ol class="triad trials">
+    <li><h4>对照实验</h4><p>固定初始权重、样本量和训练预算。先比较常规选样与定向补样，再固定样本验证新增监督信号的收益。</p></li>
+    <li><h4>独立复评</h4><p>按路口和行程隔离训练集与评测集。比较目标入口连续命中率，检查正常场景退化和安全风险。</p></li>
+    <li><h4>闭环奖励</h4><p>以安全约束和校准后的语义判断作为短时闭环奖励。仿真失真时停评，用独立判据检查评分漏洞。</p></li>
+   </ol>
+  </div>
+ </section>
+ <section class="block insta-project" id="insta360"><div class="wrap"><p class="eyebrow">飞行器与视觉算法仿真</p><div class="intro-line"><h2>飞行器闭环仿真<br>与合成训练数据</h2><p>将渲染、传感器、动力学与真实算法连接起来，支持飞行器研发迭代、视觉算法验证与训练数据生成。</p></div><div class="insta-flight"><figure class="insta-media"><video controls playsinline preload="none" poster="assets/insta360/flight-scene.webp" aria-label="全链路 VSLAM 与飞控算法闭环演示"><source src="assets/insta360/flight-loop.mp4" type="video/mp4">当前浏览器无法播放视频，请<a href="assets/insta360/flight-loop.mp4">打开视频文件</a>。</video><figcaption>全链路 VSLAM + 飞控算法闭环演示</figcaption></figure><div class="insta-copy"><span class="insta-tag">飞行器闭环仿真</span><h3>真实算法，在仿真中运行。</h3><p>基于 Unity HDRP 渲染管线搭建多目全景 SLAM 与飞控算法闭环仿真引擎，实现鱼眼相机、IMU、动力学及算法实时联动。</p><p>支持飞行器算法的研发迭代，接入 EVO，对照仿真真值评估真实算法的运行效果。</p><div class="insta-mini-flow">环境与传感器 → vSLAM / 飞控 → 动力学更新 → 环境反馈</div></div></div><div class="insta-evidence"><figure class="insta-media insta-wide"><a href="assets/insta360/vslam-running.png" target="_blank" rel="noopener" aria-label="打开多目全景 SLAM 运行原图"><img src="assets/insta360/vslam-running.webp" alt="仿真林间环境与多目鱼眼图像中的特征跟踪画面" loading="lazy" decoding="async" width="1900" height="726"></a><figcaption>多目全景 SLAM 运行：仿真画面与鱼眼特征跟踪</figcaption></figure><figure class="insta-media"><a href="assets/insta360/evo-vio-imu.png" target="_blank" rel="noopener" aria-label="打开 VIO IMU 轨迹对照原图"><img src="assets/insta360/evo-vio-imu.png" alt="vio_imu 估计轨迹与 groundtruth 真值轨迹对照" loading="lazy" decoding="async" width="600" height="600"></a><figcaption>EVO 轨迹对照 · vio_imu / groundtruth</figcaption></figure><figure class="insta-media"><a href="assets/insta360/evo-vio-mono.png" target="_blank" rel="noopener" aria-label="打开 VIO Mono SLAM 轨迹对照原图"><img src="assets/insta360/evo-vio-mono.png" alt="vio_mono_slam 估计轨迹与 groundtruth 真值轨迹对照" loading="lazy" decoding="async" width="600" height="600"></a><figcaption>EVO 轨迹对照 · vio_mono_slam / groundtruth</figcaption></figure></div><div class="insta-data"><div class="insta-data-head"><div><span class="insta-tag amber">传感器与训练数据</span><h3>模拟成像过程，生成训练真值。</h3><p>实现相机畸变及 Rolling Shutter 仿真，支持防抖算法测试；生成万张级鱼眼深度数据，支持深度估计模型研究。</p></div><div class="insta-scale"><strong>万张级</strong><span>鱼眼深度训练数据</span></div></div><div class="insta-data-grid"><div><div class="insta-pair-heading"><span>鱼眼图像</span><span>对应深度图</span></div><div class="insta-pairs"><a href="assets/insta360/fisheye-rgb.jpg" target="_blank" rel="noopener" aria-label="打开第一组鱼眼图像"><img src="assets/insta360/fisheye-rgb.jpg" alt="第一组鱼眼渲染图像" loading="lazy" decoding="async" width="512" height="512"></a><a href="assets/insta360/fisheye-depth.png" target="_blank" rel="noopener" aria-label="打开第一组深度图"><img src="assets/insta360/fisheye-depth.png" alt="第一组对应的深度输出图" loading="lazy" decoding="async" width="512" height="512"></a><a href="assets/insta360/fisheye-rgb-2.jpg" target="_blank" rel="noopener" aria-label="打开第二组鱼眼图像"><img src="assets/insta360/fisheye-rgb-2.jpg" alt="第二组鱼眼渲染图像" loading="lazy" decoding="async" width="512" height="512"></a><a href="assets/insta360/fisheye-depth-2.png" target="_blank" rel="noopener" aria-label="打开第二组深度图"><img src="assets/insta360/fisheye-depth-2.png" alt="第二组对应的深度输出图" loading="lazy" decoding="async" width="512" height="512"></a></div><p class="insta-caption">原始图像与深度输出成对展示，点击图片查看原图。</p></div><figure class="insta-media insta-depth-video"><video controls playsinline preload="none" aria-label="深度真值提取演示"><source src="assets/insta360/depth-generation.mp4" type="video/mp4">当前浏览器无法播放视频，请<a href="assets/insta360/depth-generation.mp4">打开视频文件</a>。</video><figcaption>深度真值提取演示</figcaption></figure></div></div></div></section>
+</main>
+<footer><div class="wrap"><span>贾楠　/　自动驾驶 · AI 评测</span><a href="#home">回到顶部 ↑</a></div></footer>
+<script>
+(()=>{
+ const group=document.querySelector('.switch');
+ const buttons=[...group.querySelectorAll('button')];
+ function show(id){
+  for(const button of buttons){
+   const current=button.dataset.case===id;
+   button.setAttribute('aria-pressed',String(current));
+   document.getElementById(button.dataset.case).hidden=!current;
+  }
+ }
+ buttons.forEach((button,i)=>{
+  button.addEventListener('click',()=>show(button.dataset.case));
+  button.addEventListener('keydown',event=>{
+   if(!['ArrowRight','ArrowLeft'].includes(event.key))return;
+   event.preventDefault();const next=buttons[(i+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length];
+   next.focus();next.click();
+  });
+ });
+ show('yield'); group.hidden=false;
+ const nav=[...document.querySelectorAll('nav a')];
+ const sections=nav.map(link=>document.getElementById(link.hash.slice(1)));
+ const mast=document.querySelector('.mast');
+ let scheduled=false;
+ function update(){
+  scheduled=false;
+  const anchor=mast.offsetHeight+Math.min(innerHeight*.20,130);
+  let index=-1;
+  sections.forEach((el,i)=>{if(el.getBoundingClientRect().top<=anchor)index=i});
+  nav.forEach((link,i)=>{if(i===index)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
+ }
+ const requestUpdate=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}};
+ addEventListener('scroll',requestUpdate,{passive:true});addEventListener('resize',requestUpdate);addEventListener('pageshow',requestUpdate);
+ document.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',requestUpdate));update();
+ let closed=[];
+ addEventListener('beforeprint',()=>{closed=[...document.querySelectorAll('details:not([open])')];closed.forEach(el=>el.open=true)});
+ addEventListener('afterprint',()=>{closed.forEach(el=>el.open=false);closed=[]});
+})();
+</script>
+<script>
+(()=>{
+ const root=document.getElementById('jn-lane-flow');
+ const links=root.querySelector('.j-links'),svg=root.querySelector('.j-wire');
+ const find=s=>root.querySelector(s), list=s=>Array.from(root.querySelectorAll(s));
+ const ns='http://www.w3.org/2000/svg';
+ function paint(){
+  const box=root.getBoundingClientRect();
+  if(!box.width || !box.height)return;
+  svg.setAttribute('viewBox',[0,0,box.width,box.height].join(' '));
+  const rect=el=>{const b=el.getBoundingClientRect();return {x:b.left-box.left+b.width/2,y:b.top-box.top+b.height/2,t:b.top-box.top,l:b.left-box.left,b:b.bottom-box.top,r:b.right-box.left,w:b.width,h:b.height}};
+  const [a,b,c]=list('.j-img').map(rect), tops=list('.j-top').map(rect), [u,v]=list('.j-pair .j-txt').map(rect);
+  const gate=rect(find('.j-gate')),loop=rect(find('.j-recover')),tail=rect(find('.j-tail')),narrow=b.t>a.b;
+  links.replaceChildren();
+  function route(coords,kind='main'){
+   const p=document.createElementNS(ns,'path');
+   p.setAttribute('d','M'+coords.map(pt=>pt.map(n=>n.toFixed(1)).join(' ')).join(' L'));
+   if(kind==='back'){p.setAttribute('stroke','var(--ret-jn)');p.setAttribute('stroke-dasharray','4 4')}
+   if(kind!=='line')p.setAttribute('marker-end',kind==='back'?'url(#jn-back-arrow)':'url(#jn-end-arrow)');
+   links.appendChild(p);
+  }
+  if(!narrow){
+   for(const [left,right] of [[a,b],[b,c]])route([[left.r-left.w*.072+11,left.y],[right.l+right.w*.09-11,right.y]]);
+   route([[c.x,c.t-3],[c.x,loop.y],[a.x,loop.y],[a.x,a.t-3]],'back');
+   const start=tops[2].b;
+   route([[c.x,start+6],[c.x,gate.t-21],[gate.x,gate.t-21],[gate.x,gate.t-5]]);
+  }else{
+   for(const [first,second] of [[a,b],[b,c]])route([[first.x,first.b+3],[second.x,second.t-4]]);
+   route([[c.l+c.w*.072-10,c.y],[5,c.y],[5,a.y],[a.l+a.w*.04-9,a.y]],'back');
+   const y=gate.t-20;
+   route([[c.x,c.b+4],[c.x,y],[gate.x,y],[gate.x,gate.t-5]]);
+  }
+  const fork=gate.b+15,join=tail.t-22;
+  route([[gate.x,gate.b+1],[gate.x,fork]],'line');
+  for(const child of [u,v]){
+   route([[gate.x,fork],[child.x,fork],[child.x,child.t-6]]);
+   route([[child.x,child.b+5],[child.x,join],[tail.x,join]],'line');
+  }
+  route([[tail.x,join],[tail.x,tail.t-5]]);
+ }
+ paint();
+ if('ResizeObserver' in window)new ResizeObserver(paint).observe(root);
+ else window.addEventListener('resize',paint);
+ if(document.fonts)document.fonts.ready.then(paint);
+})();
+</script>
+<script>
+(()=>{
+ const picker=document.querySelector('#feedback .specimen .switch');
+ const buttons=Array.from(picker.querySelectorAll('button'));
+ function activate(active){
+  for(const button of buttons){
+   const chosen=active===button;
+   button.setAttribute('aria-pressed',String(chosen));
+   document.getElementById(button.getAttribute('aria-controls')).hidden=!chosen;
+  }
+ }
+ buttons.forEach((button,i)=>{
+  button.addEventListener('click',()=>activate(button));
+  button.addEventListener('keydown',event=>{
+   if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+   event.preventDefault();
+   const next=buttons[(i+(event.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length];
+   next.focus();activate(next);
+  });
+ });
+ activate(buttons[0]);picker.hidden=false;
+})();
+</script>
+</body>
+</html>
