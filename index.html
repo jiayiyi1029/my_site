@@ -141,27 +141,64 @@ footer{font-size:14px;background:#e5edf1;color:#405866}footer .wrap{border-top:1
 .lane .lead-lane{text-wrap:pretty;margin-bottom:22px}
 .lane-graph{--background:#fff;--foreground:var(--ink);--font-size-base:16px;--viz-series-1:#316eae;--viz-series-2:#518177;background:white;border:1px solid #d1dde4;border-radius:5px;margin:0 0 28px;padding:20px clamp(15px,4vw,60px) 15px;break-inside:avoid}
 .lane-graph #jn-lane-flow{max-width:980px;margin-inline:auto}
-.specimen{padding-top:11px}
-.specimen h3{font-size:16px;font-weight:600;color:var(--teal)}
-.specimen .panel-top{margin:0 0 18px;flex-wrap:wrap}
-.specimen h4{font-size:clamp(17px,1.36vw,20px);line-height:1.55;margin:0 0 18px;text-wrap:pretty}
-.specimen .method div+div{margin-top:12px}
-.lane .split{gap:5%}
-.lane .panel{padding:23px 24px}
-.lane .results .reading{padding-top:13px}
-@media(max-width:1050px){.lane .split{gap:3.6%}.specimen .switch button{padding-inline:10px}}
-@media(max-width:940px){.lane .split{gap:24px}.specimen{padding:0}.lane-graph{--font-size-base:15px}}
-@media(max-width:660px){.lane .heading{margin-bottom:12px}.lane .lead-lane{font-size:15px;line-height:1.75;text-wrap:balance}.perspective p,.hypothesis p,.decisions div{text-wrap:balance}.lane-graph{padding:16px 12px;margin-bottom:22px;--font-size-base:14px}.specimen .panel-top{gap:14px;margin-bottom:14px}.specimen h3{font-size:15px}.specimen .switch{width:100%}.specimen .switch button{flex:1;padding:10px 4px;font-size:13px}.specimen .method{font-size:14px}.specimen h4{margin-bottom:13px}.lane .panel{padding:15px}.lane .split{gap:20px}}
-@media(max-width:360px){.lane-graph{padding:14px 5px;--font-size-base:13px}.lane .panel{padding:14px 12px}.lane .heading{gap:9px}}
-@media print{.lane .sample[hidden]{display:block!important}.lane .sample{break-inside:avoid;margin-bottom:15px}.lane-graph{--font-size-base:13px}}
-
-.lane .lane-detail{margin-top:0}
-.lane .lane-detail>summary{color:var(--teal);font-weight:500}
-.lane .lane-detail>summary .disclosure{gap:0}
-.lane .lane-detail .split{padding:8px 0 0}
-.lane .lane-detail .evidence:last-child{border-bottom:0}
-.lane .lane-detail details:not([open])>summary .disclosure:after{transform:translate(-3px,-2px) rotate(45deg)}
-@media print{.lane .lane-detail,.lane .specimen{break-inside:auto}.lane .lane-detail>summary{display:none}.lane .lead-lane{margin-bottom:12px}}
+.lane-plan{margin-top:30px}
+.plan-heading{display:flex;gap:14px;align-items:center}
+.plan-heading h3{font-size:clamp(21px,1.8vw,26px);line-height:1.4}
+.plan-heading span{font-size:13px;line-height:1.7;font-weight:500;color:var(--teal);border:1px solid #b8d5ce;background:#e5f1ed;padding:1px 9px;border-radius:3px}
+.plan-intro{color:var(--slate);margin-top:10px;line-height:1.8;text-wrap:pretty}
+.plan-questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5%;margin:23px 0 0}
+.plan-questions article{position:relative;border-top:1px solid #b6cccf;padding-top:17px}
+.plan-questions article:before{content:"";position:absolute;left:0;top:-1px;width:34px;height:2px;background:var(--accent)}
+.plan-questions h4{font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:var(--teal)}
+.plan-questions p,.ability-body{color:var(--slate);font-size:15px;line-height:1.8;text-wrap:pretty}
+.plan-questions p{margin-top:9px}
+.ability{margin-top:23px;border-color:#c6d6dc}
+.ability summary>span:first-child{font-weight:600;color:var(--ink);font-size:16px}
+.ability summary:hover>span:first-child{color:var(--teal)}
+.ability-body{padding:0 0 17px}
+.ability-row{display:grid;grid-template-columns:minmax(146px,19%) 1fr;gap:16px;border-top:1px solid #d1dfe5;padding:15px 0}
+.ability-row h4{font-size:16px;color:var(--teal);line-height:1.7}
+.ability-row dl>div{display:grid;grid-template-columns:8em 1fr;gap:10px}
+.ability-row dl>div+div{margin-top:8px}
+.ability-row dt{color:var(--ink)}
+.ability-note{border-top:1px solid #d1dfe5;padding-top:14px;font-size:14px}
+@media(max-width:940px){
+ .lane-graph{--font-size-base:15px}
+ .plan-questions{grid-template-columns:1fr;gap:16px;margin-top:18px}
+ .plan-questions article{padding-top:14px}
+ .plan-questions p{margin-top:6px}
+ .ability-row{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:660px){
+ .lane .heading{margin-bottom:12px}
+ .lane .lead-lane{font-size:15px;line-height:1.75}
+ .perspective p,.hypothesis p,.decisions div{text-wrap:balance}
+ .lane-graph{padding:16px 12px;margin-bottom:22px;--font-size-base:14px}
+ .lane-plan{margin-top:24px}
+ .plan-heading{gap:10px}
+ .plan-heading h3{font-size:20px}
+ .plan-heading span{font-size:12px;padding:1px 7px}
+ .plan-intro{font-size:15px}
+ .ability{margin-top:18px}
+ .ability summary>span:first-child{font-size:15px}
+ .ability-row dl>div{display:block}
+ .ability-row dt,.ability-row dd{display:inline}
+ .ability-row dt{margin-right:10px}
+ .ability-row dl>div+div{margin-top:10px}
+}
+@media(max-width:360px){.lane-graph{padding:14px 5px;--font-size-base:13px}.lane .heading{gap:9px}}
+@media print{
+ .lane-graph{--font-size-base:13px;margin-bottom:10px}
+ .lane .lead-lane{margin-bottom:12px}
+ .lane-plan,.plan-questions,.ability{margin-top:12px}
+ .plan-heading h3{font-size:16px}
+ .plan-heading span,.plan-intro,.plan-questions p,.ability-body,.ability-note{font-size:11px;line-height:1.6}
+ .plan-questions{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;break-inside:avoid}
+ .plan-questions article,.ability-row{padding-block:6px}
+ .plan-questions h4,.ability-row h4,.ability summary>span:first-child{font-size:13px}
+ .ability-row{grid-template-columns:115px 1fr;gap:7px}
+ .ability-row dl>div+div{margin-top:3px}
+}
 #jn-lane-flow{--sheet:var(--background);--ink-jn:var(--foreground);--dim-jn:color-mix(in srgb,var(--foreground) 76%,var(--background));--rim:color-mix(in srgb,var(--foreground) 48%,var(--background));--rule-jn:color-mix(in srgb,var(--foreground) 22%,var(--background));--edge:color-mix(in srgb,var(--foreground) 7%,var(--background));--main-jn:var(--viz-series-1);--back-jn:var(--viz-series-2);--path-jn:color-mix(in srgb,var(--main-jn) 67%,var(--foreground));--ret-jn:color-mix(in srgb,var(--back-jn) 67%,var(--foreground));position:relative;isolation:isolate;container-type:inline-size;font-size:var(--font-size-base,14px);line-height:1.48;text-align:center;color:var(--ink-jn)}
 #jn-lane-flow *{box-sizing:border-box}
 #jn-lane-flow .j-wire{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:-1}
@@ -278,7 +315,7 @@ footer{font-size:14px;background:#e5edf1;color:#405866}footer .wrap{border-top:1
  <section class="block project lane" id="feedback" aria-labelledby="l-title">
  <div class="wrap">
   <div class="heading"><span class="index">02</span><h2 id="l-title"><span>多模态选道真值生产</span><span>与开环评测</span></h2></div>
-  <p class="summary lead-lane">将驾驶评测专家发现问题、主动取证、推理决策和建立评测标准的过程工程化，让 AI 生成的驾驶语义转化为可复用、可验证的评测真值。</p>
+  <p class="summary lead-lane">我把驾驶语义判断与空间计算分开。多模态模型结合视频和导航，识别可行入口与优选入口。程序在有效决策窗口内，核对各版规划轨迹是否进入目标区域。</p>
   <figure class="lane-graph" aria-label="选道真值生产、多版本评测与研发反馈流程">
    <div id="jn-lane-flow" role="group" aria-label="选道真值生产与版本评测。Agent 可按需回查实车证据。签审后，场景标签和可计分真值分别支持场景聚合与同层轨迹比较，两路结果用于版本洞察。">
 <svg class="j-wire" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -369,72 +406,59 @@ footer{font-size:14px;background:#e5edf1;color:#405866}footer .wrap{border-top:1
 </div>
 </div>
   </figure>
-  <details class="evidence lane-detail">
-   <summary><span>选道案例与版本对比</span><span class="disclosure" aria-hidden="true"></span></summary>
-   <div class="split">
-   <article class="work specimen">
-    <div class="panel-top"><h3>Agent 取证与裁决</h3>
-     <div class="switch" role="group" aria-label="选道案例" hidden>
-      <button type="button" aria-controls="time" aria-pressed="true">定向补帧</button>
-      <button type="button" aria-controls="targets" aria-pressed="false">目标优选</button>
-      <button type="button" aria-controls="driver" aria-pressed="false">接管归属</button>
-     </div>
-    </div>
-    <div aria-live="polite">
-     <div id="time" class="sample">
-      <h4>两车道展宽为三车道，前车遮挡中间入口</h4>
-      <dl class="method">
-       <div><dt>证据缺口</dt><dd>前一帧看不清入口，后一帧已错过驶入时机。车道展宽后，编号也可能改变。</dd></div>
-       <div><dt>主动取证</dt><dd>Agent 沿车道边界跨帧核对，在第 39 至 40 秒补取入口清晰且仍可驶入的画面。</dd></div>
-       <div><dt>真值判据</dt><dd>只在仍可驶入的时间窗内计分。后续清晰画面仅用于定位入口。</dd></div>
+  <section class="lane-plan" aria-labelledby="plan-title">
+   <div class="plan-heading">
+    <h3 id="plan-title">选道评测 Agent</h3>
+    <span>报告设计方案</span>
+   </div>
+   <p class="plan-intro">我用历史实车规划还原当时的问题，用经过审核的可行入口和决策窗口判断对错。每条版本结论都应能追溯到具体的规划轨迹和关键帧。</p>
+   <div class="plan-questions">
+    <article>
+     <h4>哪个版本更好？</h4>
+     <p>我关注两种变化。历史规划选错时，新版能多纠正多少？历史规划选对时，新版又新增了多少错失？</p>
+     <p>同一回放按决策阶段分析。两版在同一规划层、同一时间窗内逐例比较，分列改善、退化、表现接近和不可判的数量。</p>
+    </article>
+    <article>
+     <h4>哪些任务和场景出现了变化？</h4>
+     <p>按实际驾驶任务分组，区分保持车道、相邻选道、跨道选道、道路选口、合流和特殊通行。再按导航动作交叉比较。</p>
+     <p>场景标签还要描述道路要素与任务的关系，区分当前车道、候选目标、干扰项和无关背景。</p>
+    </article>
+    <article>
+     <h4>哪些证据支持这个判断？</h4>
+     <p>单次命中说明规划曾选对目标，连续命中才支持稳定性的判断。轨迹趋近和减速可以解释过程，不能单独证明选道成功。</p>
+     <p>报告列出各组的样本量和可判比例，保留支持判断的关键帧与反例，并检查结论是否随阈值变化。</p>
+    </article>
+   </div>
+
+   <details class="evidence ability">
+    <summary><span>六项选道能力如何参与判断？</span><span class="disclosure">评测判据</span></summary>
+    <div class="ability-body">
+     <div class="ability-row">
+      <h4>判断选道结果</h4>
+      <dl>
+       <div><dt>正确选择保持</dt><dd>在历史规划选对的场景中，比较两版的命中保持率与新增错失率。</dd></div>
+       <div><dt>主动纠偏</dt><dd>在历史规划选错的场景中，比较纠正率，区分两版共同纠正、仅一版纠正和两版均未纠正。</dd></div>
       </dl>
      </div>
-     <div id="targets" class="sample">
-      <h4>两条车道都可左转，优选 2 号道</h4>
-      <dl class="method">
-       <div><dt>候选范围</dt><dd>自车在 1 号道。原始导航、地面箭头与道路拓扑表明，2、3 号道均可左转。</dd></div>
-       <div><dt>目标裁决</dt><dd>选 2 号道可少变一次道，也没有证据表明 3 号道下游衔接更好。</dd></div>
-       <div><dt>真值判据</dt><dd>分别标注可行集和优选集，允许并列优选。未选最优路径也可能合规。</dd></div>
+     <div class="ability-row">
+      <h4>解释决策过程</h4>
+      <dl>
+       <div><dt>目标趋近</dt><dd>比较规划轨迹到目标入口的距离，以及末段是否持续向目标收拢。</dd></div>
+       <div><dt>决策时机</dt><dd>比较两版首次选对的时刻，以及距离最后可驶入位置还剩多远。</dd></div>
+       <div><dt>决策稳定性</dt><dd>检查连续命中、反复切换和正确意图丢失，判断选对后能维持多久。</dd></div>
       </dl>
      </div>
-     <div id="driver" class="sample">
-      <h4>接管前已偏航，驾驶员纠回地面口</h4>
-      <dl class="method">
-       <div><dt>原始任务</dt><dd>原导航要求右转后进入左侧地面道路，本例只评出弯后的分支选择。</dd></div>
-       <div><dt>控制归属</dt><dd>车辆持续趋向右侧高架口。人工复核确认，驾驶员在完全驶入前接管纠偏。</dd></div>
-       <div><dt>真值判据</dt><dd>计分窗口止于接管时刻。比较两版此前的规划能否进入地面口，最终去向另记。</dd></div>
+     <div class="ability-row">
+      <h4>补充行为证据</h4>
+      <dl>
+       <div><dt>纵向配合</dt><dd>结合变道机会、速度变化与规划视距，复查横向选择和纵向动作是否配合。速度变化不计入选道得分。</dd></div>
       </dl>
      </div>
-    </div>
-   </article>
-   <div class="panel results">
-     <div class="panel-top"><h3>偏航回放 · 版本对比</h3><span class="unit">单位　例</span></div>
-     <h4>最终规划新增命中 21 例，回退 19 例</h4>
-     <table class="metrics" aria-label="偏航回放三种评测口径的版本变化">
-      <thead><tr><th scope="col">规划层与判据</th><th scope="col">共同可判</th><th scope="col">新增</th><th scope="col">回退</th><th scope="col">净变化</th></tr></thead>
-      <tbody><tr><th scope="row">E2E <span>至少一次</span></th><td>1,504</td><td>29</td><td>35</td><td>−6</td></tr><tr class="focus"><th scope="row">PNC <span>至少一次</span></th><td>1,395</td><td>21</td><td>19</td><td>+2</td></tr><tr><th scope="row">PNC <span>连续三次</span></th><td>1,395</td><td>23</td><td>7</td><td>+16</td></tr></tbody>
-     </table>
-     <p class="reading"><b>研发反馈</b>PNC 连续命中改善。但在两版均未命中的 1,300 例中，旧版更近 104 例，新版更近 74 例（整窗平均框外距离差 ≥ 0.25 米）。按入口与规划发布时间，分别复查选道稳定性和纠偏能力。</p>
-    </div>
-  </div>
-  <details class="evidence">
-    <summary><span>两批共 <b>614 例</b><i></i>签审发布 <b>575 例</b><i></i>其中 <b>571 例</b>有地面选区</span><span class="disclosure">生产与计分口径</span></summary>
-    <div class="inside triad">
-     <div><h4>真值发布</h4><p>依据相机标定和车辆位姿将选区投影至路面，4 例仅保留二维证据。按道路场景、导航动作、选择对象、目标相对位置和特殊条件打标，发布后回读校验。</p></div>
-     <div><h4>判定条件</h4><p>规划须正向穿过入口并深入至少 2 米，必要时覆盖至实车问题点。覆盖不足记为不可判。连续命中要求相邻三次发布的规划均命中。</p></div>
-     <div><h4>样本边界</h4><p>另取 2,827 条偏航回放，其中 1,482 条有最终规划（PNC）共同计分帧，1,395 条两版均可判。端到端输出（E2E）单独配对，跨层归因须逐例对齐。</p></div>
-     <p class="extra"><b>正常场景回归</b>435 条正常回放中，PNC 两版共同可判 251 条。4 条仅新版触发相对实车的持续偏移告警，需复核路径合理性。</p>
+     <p class="ability-note"><b>可判条件</b>　先核对规划视距、接管时刻和目标区域。证据不足时单列为不可判，并说明缺失的证据。</p>
     </div>
    </details>
-   <details class="evidence">
-    <summary><span>代码排查<i></i>7 例均可排除转向惩罚系数调整的影响</span><span class="disclosure">排查记录</span></summary>
-    <div class="inside triad">
-     <div><h4>候选解释</h4><p>另一批回放中，多车道转向惩罚系数发生变化。我把代码触发条件转为日志检查项。</p></div>
-     <div><h4>运行证据</h4><p>核对 7 例、两版共 14 次运行日志，均未触发该逻辑。</p></div>
-     <div><h4>下一步复测</h4><p>固定模型权重，逐项回退已触发的改动，重跑后比较候选路径、代价和排序。</p></div>
-    </div>
-   </details>
-  </details>
+   <!-- 实际运行案例留空，待有可核验的评测结果后再补充。 -->
+  </section>
  </div>
 </section>
  <section class="block loop" id="data-loop" aria-labelledby="d-title">
@@ -561,29 +585,6 @@ footer{font-size:14px;background:#e5edf1;color:#405866}footer .wrap{border-top:1
  if('ResizeObserver' in window)new ResizeObserver(paint).observe(root);
  else window.addEventListener('resize',paint);
  if(document.fonts)document.fonts.ready.then(paint);
-})();
-</script>
-<script>
-(()=>{
- const picker=document.querySelector('#feedback .specimen .switch');
- const buttons=Array.from(picker.querySelectorAll('button'));
- function activate(active){
-  for(const button of buttons){
-   const chosen=active===button;
-   button.setAttribute('aria-pressed',String(chosen));
-   document.getElementById(button.getAttribute('aria-controls')).hidden=!chosen;
-  }
- }
- buttons.forEach((button,i)=>{
-  button.addEventListener('click',()=>activate(button));
-  button.addEventListener('keydown',event=>{
-   if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
-   event.preventDefault();
-   const next=buttons[(i+(event.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length];
-   next.focus();activate(next);
-  });
- });
- activate(buttons[0]);picker.hidden=false;
 })();
 </script>
 </body>
